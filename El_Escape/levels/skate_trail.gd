@@ -58,6 +58,7 @@ const FINAL_ROAD := [
 ]
 var final_challenge := false
 var pendulum_time := 0.0
+var failure_screen: CanvasLayer
 var finished := false
 var ride_time := 0.0
 var started := false
@@ -72,6 +73,8 @@ var message_time := 0.0
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	failure_screen = preload("res://scripts/failure_screen.gd").new()
+	add_child(failure_screen)
 	# EN: Build the floor from the same points used to draw the trail.
 	# ES: Construye el suelo con los mismos puntos que dibujan el sendero.
 	var segments := PackedVector2Array()
@@ -140,7 +143,7 @@ func _add_spike_hazards() -> void:
 
 func _on_spikes_entered(body: Node2D) -> void:
 	if body == rider and not finished:
-		get_tree().reload_current_scene.call_deferred()
+		_fail_ride.call_deferred()
 
 
 func _spike_shapes(bank: Vector3) -> Array[PackedVector2Array]:
@@ -180,10 +183,10 @@ func _physics_process(delta: float) -> void:
 
 	for pit in SWAMP_PITS:
 		if rider.position.y >= SWAMP_TOP and rider.position.x >= pit.x and rider.position.x <= pit.y:
-			get_tree().reload_current_scene()
+			_fail_ride()
 			return
 	if rider.position.y > 775.0:
-		get_tree().reload_current_scene()
+		_fail_ride()
 		return
 	_collect_spores()
 	if final_challenge:
@@ -191,7 +194,7 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 		var stone := _pendulum_position()
 		if (rider.position + Vector2(0, -30)).distance_to(stone) < 40.0:
-			get_tree().reload_current_scene()
+			_fail_ride()
 			return
 		if rider.position.x >= FINAL_GOAL.x and rider.is_on_floor():
 			_finish_ride()
@@ -357,3 +360,8 @@ func draw_mushroom(center: Vector2, width: float, tint: Color) -> void:
 	draw_texture_rect_region(MUSHROOM,
 		Rect2(center - Vector2(525.0, 115.0) * scale_factor, MUSHROOM_REGION.size * scale_factor),
 		MUSHROOM_REGION, tint, false, true)
+
+func _fail_ride() -> void:
+	if finished or failure_screen.active:
+		return
+	failure_screen.show_failure(func(): get_tree().reload_current_scene())

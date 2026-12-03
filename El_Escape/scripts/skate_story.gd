@@ -51,6 +51,10 @@ func _process(delta: float) -> void:
 		_advance()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and preload("res://scripts/gallery_state.gd").preview_return:
+		preload("res://scripts/gallery_state.gd").preview_return = false
+		get_tree().change_scene_to_file("res://levels/extras.tscn")
+		return
 	if elapsed < 0.65:
 		return
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed):
@@ -62,6 +66,11 @@ func _advance() -> void:
 	if page >= PANELS.size():
 		set_process(false)
 		set_process_unhandled_input(false)
-		get_tree().change_scene_to_file("res://levels/skate_trail.tscn")
+		var preview = preload("res://scripts/gallery_state.gd")
+		if preview.preview_return:
+			preview.preview_return = false
+			get_tree().change_scene_to_file("res://levels/extras.tscn")
+		else:
+			get_tree().change_scene_to_file("res://levels/skate_trail.tscn")
 	else:
 		_show_page()

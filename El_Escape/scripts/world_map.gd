@@ -5,6 +5,7 @@ const NODES := [Vector2(0.164, 0.714), Vector2(0.552, 0.247), Vector2(0.876, 0.7
 var backdrop: TextureRect
 var biome_buttons: Array[Button] = []
 var back: Button
+var extras: Button
 
 class BiomeMarker extends Control:
 	var state := 0
@@ -61,6 +62,10 @@ func _ready() -> void:
 	back.tooltip_text = "Menú principal · Main menu"
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://levels/main_menu.tscn"))
 	add_child(back)
+	extras = Button.new()
+	extras.text = "EXTRAS · Historias y recompensas"
+	extras.pressed.connect(func(): get_tree().change_scene_to_file("res://levels/extras.tscn"))
+	add_child(extras)
 	resized.connect(_layout)
 	_layout.call_deferred()
 	biome_buttons[maxi(0, Progress.unlocked() - 1)].grab_focus.call_deferred()
@@ -74,6 +79,8 @@ func _layout() -> void:
 		biome_buttons[i].size = Vector2(54, 54)
 	back.position = origin + Vector2(30, 865) * factor
 	back.size = Vector2(240, 65) * factor
+	extras.position = origin + Vector2(600, 865) * factor
+	extras.size = Vector2(470, 60) * factor
 
 func _open_biome(index: int) -> void:
 	if index < Progress.unlocked():
