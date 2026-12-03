@@ -127,14 +127,13 @@ func _on_skateboard_body_entered(body: Node2D) -> void:
 	$Player.set_physics_process(false)
 	$Skateboard/Board.scale *= 1.15
 	$UI/Complete.show()
+	var choices = preload("res://scripts/level_choices.gd").new()
+	add_child(choices)
+	choices.show_choices(2, "res://levels/skate_story.tscn")
 
 
 # EN: R restarts the climb from the first mushroom.
 # ES: R reinicia la subida desde el primer hongo.
 func _unhandled_input(event: InputEvent) -> void:
-	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
-	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	if complete and (key_pressed or clicked):
-		get_tree().change_scene_to_file(NEXT_LEVEL)
-	elif not complete and event.is_action_pressed("restart"):
+	if not complete and event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()

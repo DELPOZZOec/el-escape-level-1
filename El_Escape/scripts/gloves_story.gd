@@ -57,11 +57,11 @@ func _show_page() -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
-	if elapsed > (1.0 if page == 3 else 1.8):
+	if elapsed > (4.0 if page == 3 else 5.5):
 		_advance()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if elapsed < 0.15:
+	if elapsed < 0.65:
 		return
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed):
 		get_viewport().set_input_as_handled()

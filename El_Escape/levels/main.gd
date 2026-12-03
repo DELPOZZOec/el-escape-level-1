@@ -159,13 +159,8 @@ func _on_finish_body_entered(body: Node2D) -> void:
 
 # EN: After the finish screen appears, Enter opens Level 2 and R reloads Level 1.
 # ES: Cuando aparece la pantalla final, Enter abre el nivel 2 y R reinicia el nivel 1.
-func _unhandled_input(event: InputEvent) -> void:
-	if not $UI/CompletionScreen.visible:
-		return
-	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
-	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	if key_pressed or clicked:
-		get_tree().change_scene_to_file("res://levels/gloves_story.tscn")
+func _unhandled_input(_event: InputEvent) -> void:
+	pass
 
 
 # EN: Pull the camera back and show the ledge to the left of the player.
@@ -206,3 +201,9 @@ func _play_completion_animation() -> void:
 	)
 	celebration.tween_property(screen, "modulate:a", 1.0, 0.3)
 	celebration.parallel().tween_property($LevelMusic, "volume_db", -22.0, 0.3)
+	celebration.tween_callback(_show_choices)
+
+func _show_choices() -> void:
+	var choices = preload("res://scripts/level_choices.gd").new()
+	add_child(choices)
+	choices.show_choices(1, "res://levels/gloves_story.tscn")

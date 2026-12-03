@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/skate_trail.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world_background.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/relay_forest.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/rolling_stones.png" id="3"]
 [ext_resource type="Script" path="res://scripts/skate_rider.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/skate_effects.gd" id="5"]
 [ext_resource type="Texture2D" path="res://assets/zeta/skateboard/riding.png" id="6"]
@@ -152,7 +152,7 @@ anchor_bottom = 0.5
 offset_top = -90.0
 theme_override_colors/font_color = Color(1, 0.77, 0.50, 1)
 theme_override_font_sizes/font_size = 66
-text = "RELAY REACHED"
+text = "ROLLING STONES COMPLETED"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="UI/Complete"]
@@ -170,5 +170,5 @@ anchor_bottom = 0.5
 offset_top = 58.0
 theme_override_colors/font_color = Color(0.72, 0.92, 0.86, 1)
 theme_override_font_sizes/font_size = 19
-text = "R to skate again"
+text = ""
 horizontal_alignment = 1

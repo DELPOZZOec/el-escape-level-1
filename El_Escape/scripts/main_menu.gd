@@ -106,9 +106,9 @@ func _input(event: InputEvent) -> void:
 func _choose(index: int) -> void:
 	match index:
 		0:
-			notice.dialog_text = "Todavía no hay una partida guardada. Elige Nueva partida."
-			notice.popup_centered()
+			get_tree().change_scene_to_file("res://levels/world_map.tscn")
 		1:
+			preload("res://scripts/game_progress.gd").reset()
 			get_tree().change_scene_to_file("res://levels/intro_comic.tscn")
 		2:
 			notice.dialog_text = "Multijugador todavía no está disponible."

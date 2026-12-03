@@ -30,9 +30,9 @@ const SPORES := [
 ]
 const Finale := preload("res://levels/skate_finale.gd")
 const INK := Color("#251a31")
-const LEVEL_ONE_TERRAIN := preload("res://assets/zeta/actions/sheet.png")
-const LONG_LEDGE := Rect2(44, 520, 880, 302)
-const SHORT_LEDGE := Rect2(983, 576, 249, 219)
+const LEVEL_ONE_TERRAIN := preload("res://assets/terrain/rolling_stones.png")
+const LONG_LEDGE := Rect2(0, 300, 2172, 245)
+const SHORT_LEDGE := Rect2(0, 300, 2172, 245)
 const MUSHROOM := preload("res://assets/terrain/launch_mushroom.png")
 const MUSHROOM_REGION := Rect2(235, 65, 1065, 910)
 const SWAMP := preload("res://assets/terrain/swamps.png")
@@ -50,6 +50,14 @@ const BOUNCE_CAPS := [
 	{"center": Vector2(3825, 556), "width": 180.0, "speed": 680.0, "glow": Color("#cdb5ff")}
 ]
 
+const FINAL_GOAL := Vector2(13560, 204)
+const FINAL_ROAD := [
+	[Vector2(11590, 204), Vector2(11930, 204)],
+	[Vector2(12120, 204), Vector2(12550, 204)],
+	[Vector2(12760, 204), Vector2(13720, 204)]
+]
+var final_challenge := false
+var pendulum_time := 0.0
 var finished := false
 var ride_time := 0.0
 var started := false
@@ -67,7 +75,7 @@ func _ready() -> void:
 	# EN: Build the floor from the same points used to draw the trail.
 	# ES: Construye el suelo con los mismos puntos que dibujan el sendero.
 	var segments := PackedVector2Array()
-	for section in TRAIL:
+	for section in TRAIL + FINAL_ROAD:
 		for index in range(section.size() - 1):
 			segments.append(section[index])
 			segments.append(section[index + 1])
@@ -159,11 +167,11 @@ func _physics_process(delta: float) -> void:
 
 	# EN: The guided finale takes over once the rider reaches the mouth of the pipe.
 	# ES: El tramo guiado toma el control al llegar a la entrada del tubo.
-	if finale.stage != Finale.Stage.WAITING:
+	if not final_challenge and finale.stage != Finale.Stage.WAITING:
 		if finale.advance(rider, delta):
-			_finish_ride()
+			_begin_final_challenge()
 		return
-	if finale.can_board(rider.position):
+	if not final_challenge and finale.can_board(rider.position):
 		finale.board(rider.position)
 		rider.set_physics_process(false)
 		$UI/Controls.hide()
@@ -178,6 +186,15 @@ func _physics_process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		return
 	_collect_spores()
+	if final_challenge:
+		pendulum_time += delta
+		queue_redraw()
+		var stone := _pendulum_position()
+		if (rider.position + Vector2(0, -30)).distance_to(stone) < 40.0:
+			get_tree().reload_current_scene()
+			return
+		if rider.position.x >= FINAL_GOAL.x and rider.is_on_floor():
+			_finish_ride()
 
 
 # EN: Collect spores within reach of the rider during this run.
@@ -203,6 +220,9 @@ func _finish_ride() -> void:
 	$UI/Complete/Result.text = "%s   /   %d of %d spores   /   Spins %d" % [
 		_format_time(), effects.collected.size(), SPORES.size(), spins
 	]
+	var choices = preload("res://scripts/level_choices.gd").new()
+	add_child(choices)
+	choices.show_choices(3, "")
 	var overlay: ColorRect = $UI/Complete
 	overlay.modulate.a = 0.0
 	overlay.show()
@@ -218,7 +238,7 @@ func _format_time() -> String:
 
 func _update_hud() -> void:
 	var progress: ProgressBar = $UI/Info/Progress
-	var position_progress := clampf(inverse_lerp(130.0, Finale.FINISH.x, rider.position.x), 0.0, 1.0)
+	var position_progress := clampf(inverse_lerp(130.0, FINAL_GOAL.x, rider.position.x), 0.0, 1.0)
 	progress.value = maxf(progress.value, position_progress)
 	$UI/Info/Stats.text = "%s    /    %02d/%02d spores    /    Spins %d    /    +%d speed" % [
 		_format_time(), effects.collected.size(), SPORES.size(), spins, roundi(rider.speed_bonus)
@@ -248,20 +268,40 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 
+func _begin_final_challenge() -> void:
+	final_challenge = true
+	rider.set_physics_process(true)
+	rider.velocity = Vector2(260, 0)
+	rider.roll_speed = 260.0
+	rider.get_node("Visuals").rotation = 0.0
+	rider.get_node("Camera2D").zoom = Vector2(1.15, 1.15)
+	$UI/Controls.show()
+	_show_notice("Reto final: salta los huecos y esquiva la roca · Final challenge")
+	message_time = 5.0
+
+func _pendulum_position() -> Vector2:
+	return Vector2(13220, 24) + Vector2(sin(pendulum_time * 2.2) * 105.0, 120.0 + cos(pendulum_time * 2.2) * 28.0)
+
 func _draw() -> void:
 	# EN: Use the original swamp and mushroom art with the original Level 1 rock ledges.
 	# ES: Usa el arte original del pantano y los hongos con las cornisas de roca originales del nivel 1.
 	for pit in SWAMP_PITS:
 		draw_texture_rect_region(SWAMP, Rect2(pit.x - 32.0, SWAMP_TOP - 14.0, pit.y - pit.x + 64.0, 138.0),
 			SWAMP_REGION, Color.WHITE, false, true)
+	for section in FINAL_ROAD:
+		draw_terrain_ridge(PackedVector2Array(section), LONG_LEDGE, 310.0)
+	var stone := _pendulum_position()
+	draw_line(Vector2(13220, -20), stone, INK, 8.0, true)
+	draw_circle(stone, 27.0, INK)
+	draw_circle(stone, 22.0, Color("#827989"))
+	draw_line(stone + Vector2(-12, -6), stone + Vector2(8, 8), Color("#c7b299"), 3.0, true)
+	draw_line(FINAL_GOAL + Vector2(0, -120), FINAL_GOAL, Color("#e9d4a6"), 5.0, true)
+	draw_colored_polygon(PackedVector2Array([FINAL_GOAL + Vector2(0, -120), FINAL_GOAL + Vector2(66, -102), FINAL_GOAL + Vector2(0, -83)]), Color("#e9b06c"))
 	var grain := RandomNumberGenerator.new()
 	grain.seed = 286
 	for index in range(TRAIL.size()):
 		var ridge := PackedVector2Array(TRAIL[index])
-		for support in range(2, ridge.size() - 1, 3):
-			var root := ridge[support] + Vector2(12.0, 78.0)
-			draw_mushroom(root, grain.randf_range(140.0, 235.0), Color("#a08da9"))
-		draw_terrain_ridge(ridge, LONG_LEDGE, 586.0)
+		draw_terrain_ridge(ridge, LONG_LEDGE, 310.0)
 		if index in [0, 2, 3]:
 			var tip := ridge[-1]
 			for arrow in range(3):
@@ -269,7 +309,7 @@ func _draw() -> void:
 				draw_polyline(PackedVector2Array([
 					marker + Vector2(-7, -6), marker, marker + Vector2(-7, 6)
 				]), Color("#ffc284"), 3.0, true)
-	draw_terrain_ridge(PackedVector2Array([UPPER_LEFT, UPPER_RIGHT]), SHORT_LEDGE, 605.0)
+	draw_terrain_ridge(PackedVector2Array([UPPER_LEFT, UPPER_RIGHT]), SHORT_LEDGE, 310.0)
 	for cap in BOUNCE_CAPS:
 		var center: Vector2 = cap.center
 		var glow: Color = cap.glow
