@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/skateboard_completed.png" id="14"]
 [ext_resource type="Shader" path="res://shaders/meditation_lights.gdshader" id="9"]
 
+[ext_resource type="AudioStream" path="res://audio/zeta-game-music.wav" id="15_music"]
+
 [sub_resource type="ShaderMaterial" id="SanctuaryLights"]
 shader = ExtResource("9")
 
@@ -1094,5 +1096,9 @@ texture = ExtResource("14")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_music")
+volume_db = -12.0
 
 [connection signal="body_entered" from="Skateboard" to="." method="_on_skateboard_body_entered"]

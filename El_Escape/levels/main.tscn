@@ -246,20 +246,6 @@ scale = Vector2(0.54010695, 0.54010695)
 texture = SubResource("Atlas_terrain_long")
 centered = false
 
-[node name="StarTunnel" type="StaticBody2D" parent="."]
-position = Vector2(2030, 795)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StarTunnel"]
-shape = SubResource("StarTunnelRoof")
-
-[node name="Roof" type="Polygon2D" parent="StarTunnel"]
-polygon = PackedVector2Array(-45, -8, 45, -8, 45, 8, -45, 8)
-color = Color(0.33, 0.19, 0.44, 1)
-
-[node name="Trim" type="Polygon2D" parent="StarTunnel"]
-polygon = PackedVector2Array(-45, 4, 45, 4, 45, 8, -45, 8)
-color = Color(0.95, 0.67, 0.27, 1)
-
 [node name="Ground9" type="StaticBody2D" parent="." unique_id=1669314537]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground9" unique_id=1926375047]

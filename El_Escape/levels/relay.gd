@@ -23,6 +23,11 @@ const CAMERA_ACCELERATION := 7.0
 const MAX_CAMERA_SPEED := 245.0
 
 func _ready() -> void:
+	var music: AudioStreamWAV = $LevelMusic.stream.duplicate()
+	music.loop_end = roundi(music.get_length() * music.mix_rate)
+	music.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	$LevelMusic.stream = music
+	$LevelMusic.play()
 	failure_screen = FAILURE_SCREEN.new()
 	add_child(failure_screen)
 	var camera: Camera2D = $Player/Camera2D
@@ -127,6 +132,7 @@ func _on_skateboard_body_entered(body: Node2D) -> void:
 	$Player.set_physics_process(false)
 	$Skateboard/Board.scale *= 1.15
 	$UI/Complete.show()
+	create_tween().tween_property($LevelMusic, "volume_db", -24.0, 0.4)
 	var choices = preload("res://scripts/level_choices.gd").new()
 	add_child(choices)
 	choices.show_choices(2, "res://levels/skate_story.tscn")
