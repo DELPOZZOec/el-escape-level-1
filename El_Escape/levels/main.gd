@@ -147,15 +147,15 @@ func _on_finish_body_entered(body: Node2D) -> void:
 		_play_completion_animation()
 
 
-# EN: After the finish screen appears, Enter opens Level 2 and R reloads Level 1.
-# ES: Cuando aparece la pantalla final, Enter abre el nivel 2 y R reinicia el nivel 1.
+# EN: A fresh keypress or click on the finish screen opens Level 2.
+# ES: Una nueva pulsación o un clic en la pantalla final abre el nivel 2.
 func _unhandled_input(event: InputEvent) -> void:
 	if not $UI/CompletionScreen.visible:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ENTER:
+	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if key_pressed or clicked:
 		get_tree().change_scene_to_file(NEXT_LEVEL)
-	elif event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
 
 
 # EN: Pull the camera back and show the ledge to the left of the player.

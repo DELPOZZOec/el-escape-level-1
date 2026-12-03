@@ -59,10 +59,12 @@ func _on_ship_body_entered(body: Node2D) -> void:
 	$UI/Complete.show()
 
 
-# EN: Enter starts the descent after the pickup. R restarts the climb.
-# ES: Enter inicia el descenso tras recoger la tabla. R reinicia la subida.
+# EN: A fresh keypress or click continues after the pickup. Before that, R restarts the climb.
+# ES: Una nueva pulsación o un clic continúa tras recoger la tabla. Antes, R reinicia la subida.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
-	elif complete and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ENTER:
+	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if complete and (key_pressed or clicked):
 		get_tree().change_scene_to_file(NEXT_LEVEL)
+	elif not complete and event.is_action_pressed("restart"):
+		get_tree().reload_current_scene()
