@@ -1,5 +1,5 @@
-# EN: Defines the fungal trail, its checkpoints, and the finish.
-# ES: Define el sendero de hongos, sus puntos de control y la meta.
+# EN: Defines the fungal trail and its single-attempt runs.
+# ES: Define el sendero de hongos y sus recorridos de un solo intento.
 @tool
 extends Node2D
 
@@ -21,7 +21,6 @@ const TRAIL := [
 ]
 const UPPER_LEFT := Vector2(1140, 421)
 const UPPER_RIGHT := Vector2(1370, 421)
-const CHECKPOINTS := [Vector2(1560, 550), Vector2(2630, 530), Vector2(4730, 449), Vector2(6200, 388)]
 const SPORES := [
 	Vector2(820, 484), Vector2(1015, 401), Vector2(1260, 376), Vector2(1345, 377),
 	Vector2(1600, 507), Vector2(2240, 280), Vector2(2315, 265), Vector2(2420, 310),
@@ -43,12 +42,9 @@ const BOUNCE_CAPS := [
 	{"center": Vector2(3825, 556), "width": 180.0, "speed": 680.0, "glow": Color("#cdb5ff")}
 ]
 
-var respawn_point := Vector2(130, 397)
-var checkpoint_index := -1
 var finished := false
 var ride_time := 0.0
 var started := false
-var falls := 0
 var spins := 0
 var message_time := 0.0
 
@@ -136,28 +132,16 @@ func _physics_process(delta: float) -> void:
 
 	for pit in SWAMP_PITS:
 		if rider.position.y >= SWAMP_TOP and rider.position.x >= pit.x and rider.position.x <= pit.y:
-			_respawn()
+			get_tree().reload_current_scene()
 			return
 	if rider.position.y > 775.0:
-		_respawn()
+		get_tree().reload_current_scene()
 		return
 	_collect_spores()
-	if not rider.is_on_floor():
-		return
-	# EN: A checkpoint saves only once the rider actually reaches its road.
-	# ES: El punto de control se guarda al llegar a su tramo de camino.
-	for index in range(checkpoint_index + 1, CHECKPOINTS.size()):
-		var checkpoint: Vector2 = CHECKPOINTS[index]
-		if absf(rider.position.x - checkpoint.x) < 86.0 and absf(rider.position.y - checkpoint.y) < 10.0:
-			checkpoint_index = index
-			respawn_point = checkpoint + Vector2(0, -3)
-			effects.burst(checkpoint + Vector2(0, -82), Color("#8ef5ce"), 36.0)
-			_show_notice("Checkpoint")
-			queue_redraw()
 
 
-# EN: Collect around the rider's body and preserve progress across falls.
-# ES: Recoge esporas alrededor del personaje y conserva el progreso tras las caídas.
+# EN: Collect spores within reach of the rider during this run.
+# ES: Recoge las esporas cercanas al patinador durante este recorrido.
 func _collect_spores() -> void:
 	var center := rider.position + Vector2(0, -35)
 	for index in SPORES.size():
@@ -165,12 +149,6 @@ func _collect_spores() -> void:
 		if center.distance_squared_to(spore) < 41.0 * 41.0 and index not in effects.collected:
 			effects.collected.append(index)
 			effects.burst(spore, effects.SPORE_COLOR, 25.0)
-
-
-func _respawn() -> void:
-	falls += 1
-	rider.reset_at(respawn_point)
-	_show_notice("Back to checkpoint" if checkpoint_index >= 0 else "Back to the trailhead")
 
 
 func _finish_ride() -> void:
@@ -181,8 +159,8 @@ func _finish_ride() -> void:
 	$UI/Info.hide()
 	$UI/Controls.hide()
 	$UI/Notice.hide()
-	$UI/Complete/Result.text = "%s   /   %d of %d spores   /   Spins %d   /   Falls %d" % [
-		_format_time(), effects.collected.size(), SPORES.size(), spins, falls
+	$UI/Complete/Result.text = "%s   /   %d of %d spores   /   Spins %d" % [
+		_format_time(), effects.collected.size(), SPORES.size(), spins
 	]
 	var overlay: ColorRect = $UI/Complete
 	overlay.modulate.a = 0.0
@@ -257,8 +235,6 @@ func _draw() -> void:
 		draw_line(center - Vector2(cap.width * 0.5, 0), center + Vector2(cap.width * 0.5, 0),
 			Color(glow, 0.44), 2.5, true)
 		draw_arc(center, 13.0, PI * 1.18, PI * 1.82, 8, glow, 3.0, true)
-	for index in range(CHECKPOINTS.size()):
-		draw_lantern(CHECKPOINTS[index], Color("#8ef5ce") if index <= checkpoint_index else Color("#d7a779"))
 
 
 # EN: Stone facets share the road's rideable top but have staggered cracks and undersides.
@@ -295,14 +271,3 @@ func draw_mushroom(center: Vector2, width: float, tint: Color) -> void:
 	draw_texture_rect_region(MUSHROOM,
 		Rect2(center - Vector2(525.0, 115.0) * scale_factor, MUSHROOM_REGION.size * scale_factor),
 		MUSHROOM_REGION, tint, false, true)
-
-
-# EN: Lanterns show safe restart spots and frame the finish.
-# ES: Los faroles indican puntos seguros de reaparición y enmarcan la meta.
-func draw_lantern(base: Vector2, glow: Color) -> void:
-	draw_line(base, base + Vector2(0, -82), INK, 8.0, true)
-	draw_line(base, base + Vector2(0, -82), Color("#74617c"), 3.0, true)
-	var light := base + Vector2(0, -82)
-	draw_circle(light, 24.0, Color(glow, 0.12), true, -1.0, true)
-	draw_circle(light, 13.0, INK, true, -1.0, true)
-	draw_circle(light, 8.0, glow, true, -1.0, true)
