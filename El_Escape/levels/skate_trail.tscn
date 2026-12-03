@@ -84,7 +84,7 @@ layer = 2
 [node name="Info" type="Panel" parent="UI"]
 offset_left = 24.0
 offset_top = 23.0
-offset_right = 361.0
+offset_right = 465.0
 offset_bottom = 105.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Panel")
@@ -105,7 +105,7 @@ theme_override_font_sizes/font_size = 16
 [node name="Progress" type="ProgressBar" parent="UI/Info"]
 offset_left = 14.0
 offset_top = 65.0
-offset_right = 323.0
+offset_right = 427.0
 offset_bottom = 69.0
 mouse_filter = 2
 theme_override_styles/background = SubResource("ProgressBackground")

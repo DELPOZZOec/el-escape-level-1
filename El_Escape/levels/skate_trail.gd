@@ -5,28 +5,28 @@ extends Node2D
 
 const TRAIL := [
 	[Vector2(-420, 400), Vector2(220, 400), Vector2(280, 386), Vector2(350, 419),
-		Vector2(442, 435), Vector2(520, 478), Vector2(620, 515), Vector2(740, 531),
+		Vector2(442, 435), Vector2(486, 466), Vector2(588, 466), Vector2(620, 515), Vector2(740, 531),
 		Vector2(822, 517), Vector2(865, 522), Vector2(970, 480)],
 	[Vector2(1105, 510), Vector2(1190, 510), Vector2(1280, 532), Vector2(1380, 550),
-		Vector2(1650, 550), Vector2(1730, 480), Vector2(1815, 480), Vector2(1930, 506),
+		Vector2(1500, 550), Vector2(1600, 480), Vector2(1815, 480), Vector2(1930, 506),
 		Vector2(2020, 506)],
-	[Vector2(2405, 518), Vector2(2470, 530), Vector2(2730, 530), Vector2(2820, 502),
-		Vector2(2910, 438), Vector2(3000, 417), Vector2(3080, 449), Vector2(3180, 517),
+	[Vector2(2405, 518), Vector2(2470, 530), Vector2(2730, 530), Vector2(2820, 500),
+		Vector2(3000, 500), Vector2(3080, 449), Vector2(3180, 517),
 		Vector2(3280, 559), Vector2(3370, 559), Vector2(3460, 515)],
 	[Vector2(4100, 548), Vector2(4190, 562), Vector2(4280, 553), Vector2(4390, 508),
-		Vector2(4500, 489), Vector2(4600, 449), Vector2(4900, 449), Vector2(5050, 395)],
-	[Vector2(5245, 430), Vector2(5360, 430), Vector2(5480, 465), Vector2(5610, 523),
-		Vector2(5710, 532), Vector2(5820, 503), Vector2(5940, 419), Vector2(6095, 371),
+		Vector2(4520, 449), Vector2(4900, 449), Vector2(5050, 395)],
+	[Vector2(5245, 430), Vector2(5360, 430), Vector2(5480, 465), Vector2(5610, 523), Vector2(5640, 532),
+		Vector2(5775, 532), Vector2(5820, 503), Vector2(5940, 419), Vector2(6095, 371),
 		Vector2(6210, 390), Vector2(6460, 390)]
 ]
 const UPPER_LEFT := Vector2(1140, 421)
 const UPPER_RIGHT := Vector2(1370, 421)
 const SPORES := [
 	Vector2(820, 484), Vector2(1015, 401), Vector2(1260, 376), Vector2(1345, 377),
-	Vector2(1600, 507), Vector2(2240, 280), Vector2(2315, 265), Vector2(2420, 310),
-	Vector2(2980, 384), Vector2(3595, 393), Vector2(3710, 402), Vector2(3980, 371),
+	Vector2(1600, 436), Vector2(2240, 280), Vector2(2315, 265), Vector2(2420, 310),
+	Vector2(3018, 377), Vector2(3595, 393), Vector2(3710, 402), Vector2(3980, 371),
 	Vector2(4180, 355), Vector2(4760, 409), Vector2(5105, 310), Vector2(5200, 311),
-	Vector2(5335, 357), Vector2(5700, 485), Vector2(6080, 329)
+	Vector2(5335, 357), Vector2(5700, 380), Vector2(6080, 329)
 ]
 const Finale := preload("res://levels/skate_finale.gd")
 const INK := Color("#251a31")
@@ -37,6 +37,12 @@ const SWAMP := preload("res://assets/terrain/swamps.png")
 const SWAMP_REGION := Rect2(20, 500, 705, 247)
 const SWAMP_TOP := 660.0
 const SWAMP_PITS := [Vector2(2020, 2405), Vector2(3460, 4100), Vector2(5050, 5245)]
+# EN: Left edge, road height, and width of each crystal bank.
+# ES: Borde izquierdo, altura del camino y ancho de cada banco de cristales.
+const SPIKE_BANKS := [
+	Vector3(495, 466, 82), Vector3(1680, 480, 65), Vector3(2912, 500, 82),
+	Vector3(4595, 449, 92), Vector3(5650, 532, 114)
+]
 const BOUNCE_CAPS := [
 	{"center": Vector2(2060, 512), "width": 100.0, "speed": 755.0, "glow": Color("#ffc375")},
 	{"center": Vector2(3825, 556), "width": 180.0, "speed": 680.0, "glow": Color("#cdb5ff")}
@@ -75,6 +81,7 @@ func _ready() -> void:
 	for cap in BOUNCE_CAPS:
 		add_platform(cap.center, cap.width, cap.speed)
 	add_platform(UPPER_LEFT.lerp(UPPER_RIGHT, 0.5), UPPER_RIGHT.x - UPPER_LEFT.x)
+	_add_spike_hazards()
 	effects.spores = PackedVector2Array(SPORES)
 	rider.landed.connect(_on_rider_landed)
 	rider.launched.connect(_on_rider_launched)
@@ -107,6 +114,37 @@ func add_platform(point: Vector2, width: float, launch_speed := 0.0) -> void:
 	add_child(body)
 
 
+# EN: Spike art and hitboxes share the same crystal outlines.
+# ES: El dibujo y las colisiones comparten los contornos de los cristales.
+func _add_spike_hazards() -> void:
+	for bank in SPIKE_BANKS:
+		var hazard := Area2D.new()
+		hazard.collision_layer = 0
+		for crystal in _spike_shapes(bank):
+			var hitbox := CollisionPolygon2D.new()
+			hitbox.polygon = crystal
+			hazard.add_child(hitbox)
+		hazard.body_entered.connect(_on_spikes_entered)
+		add_child(hazard)
+
+
+func _on_spikes_entered(body: Node2D) -> void:
+	if body == rider and not finished:
+		get_tree().reload_current_scene.call_deferred()
+
+
+func _spike_shapes(bank: Vector3) -> Array[PackedVector2Array]:
+	var shapes: Array[PackedVector2Array] = []
+	var count := roundi(bank.z / 19.0)
+	var width := bank.z / count
+	for index in count:
+		var x := bank.x + index * width
+		var height := 33.0 + ((index * 13) % 16)
+		shapes.append(PackedVector2Array([Vector2(x, bank.y), Vector2(x + width * 0.42, bank.y - height),
+			Vector2(x + width + 1.0, bank.y)]))
+	return shapes
+
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint() or finished:
 		return
@@ -127,7 +165,7 @@ func _physics_process(delta: float) -> void:
 		finale.board(rider.position)
 		rider.set_physics_process(false)
 		$UI/Controls.hide()
-		_show_notice("Pipe boost")
+		_show_notice("Spring launch")
 		return
 
 	for pit in SWAMP_PITS:
@@ -148,7 +186,8 @@ func _collect_spores() -> void:
 		var spore: Vector2 = SPORES[index]
 		if center.distance_squared_to(spore) < 41.0 * 41.0 and index not in effects.collected:
 			effects.collected.append(index)
-			effects.burst(spore, effects.SPORE_COLOR, 25.0)
+			rider.collect_spore()
+			effects.burst(spore, effects.SPORE_COLOR, 32.0)
 
 
 func _finish_ride() -> void:
@@ -177,9 +216,10 @@ func _format_time() -> String:
 
 func _update_hud() -> void:
 	var progress: ProgressBar = $UI/Info/Progress
-	progress.value = clampf(inverse_lerp(130.0, Finale.FINISH.x, rider.position.x), 0.0, 1.0)
-	$UI/Info/Stats.text = "%s    /    %02d/%02d spores    /    Spins %d" % [
-		_format_time(), effects.collected.size(), SPORES.size(), spins
+	var position_progress := clampf(inverse_lerp(130.0, Finale.FINISH.x, rider.position.x), 0.0, 1.0)
+	progress.value = maxf(progress.value, position_progress)
+	$UI/Info/Stats.text = "%s    /    %02d/%02d spores    /    Spins %d    /    +%d speed" % [
+		_format_time(), effects.collected.size(), SPORES.size(), spins, roundi(rider.speed_bonus)
 	]
 
 
@@ -235,6 +275,15 @@ func _draw() -> void:
 		draw_line(center - Vector2(cap.width * 0.5, 0), center + Vector2(cap.width * 0.5, 0),
 			Color(glow, 0.44), 2.5, true)
 		draw_arc(center, 13.0, PI * 1.18, PI * 1.82, 8, glow, 3.0, true)
+	for bank in SPIKE_BANKS:
+		var strip := Rect2(bank.x - 4.0, bank.y - 6.0, bank.z + 8.0, 8.0)
+		draw_rect(strip, Color("#43323e"))
+		draw_line(strip.position, strip.position + Vector2(strip.size.x, 0), Color("#ffa660"), 2.0, true)
+		for crystal in _spike_shapes(bank):
+			draw_colored_polygon(crystal, Color("#7588e5"))
+			draw_colored_polygon(PackedVector2Array([crystal[0], crystal[1], crystal[0].lerp(crystal[2], 0.5)]),
+				Color("#d7bdff"))
+			draw_polyline(crystal + PackedVector2Array([crystal[0]]), INK, 2.4, true)
 
 
 # EN: Stone facets share the road's rideable top but have staggered cracks and undersides.
