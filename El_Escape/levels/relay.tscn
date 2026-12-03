@@ -4,8 +4,12 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/meditation_background.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/meditation_sky_extended.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/pickups/starflower.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/terrain/launch_mushroom.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/terrain/sanctuary_platforms.png" id="8"]
+[ext_resource type="Script" path="res://scripts/sanctuary_island.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/storm_cloud.gd" id="11"]
+[ext_resource type="Texture2D" path="res://assets/terrain/sanctuary_floor.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/pickups/skateboard.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/skateboard_completed.png" id="14"]
 [ext_resource type="Shader" path="res://shaders/meditation_lights.gdshader" id="9"]
 
 [sub_resource type="ShaderMaterial" id="SanctuaryLights"]
@@ -35,14 +39,173 @@ size = Vector2(135, 14)
 [sub_resource type="RectangleShape2D" id="AmberSpire"]
 size = Vector2(145, 14)
 
-[sub_resource type="RectangleShape2D" id="ShipDeck"]
+[sub_resource type="RectangleShape2D" id="RewardPlatform"]
 size = Vector2(185, 14)
 
 [sub_resource type="RectangleShape2D" id="StarTrigger"]
 size = Vector2(72, 50)
 
-[sub_resource type="RectangleShape2D" id="ShipTrigger"]
+[sub_resource type="RectangleShape2D" id="RewardTrigger"]
 size = Vector2(148, 48)
+
+[sub_resource type="RectangleShape2D" id="SafeFloor"]
+size = Vector2(1500, 100)
+
+[sub_resource type="RectangleShape2D" id="Cap0"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth0"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap1"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth1"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap2"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth2"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap3"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth3"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap4"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth4"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap5"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth5"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap6"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth6"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap7"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth7"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap8"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth8"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap9"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth9"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap10"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth10"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap11"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth11"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap12"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth12"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap13"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth13"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap14"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth14"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap15"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth15"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap16"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth16"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap17"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth17"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap18"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth18"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap19"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth19"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap20"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth20"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap21"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth21"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap22"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth22"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap23"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth23"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap24"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth24"]
+size = Vector2(204, 12)
+
+[sub_resource type="RectangleShape2D" id="Cap25"]
+size = Vector2(114, 12)
+
+[sub_resource type="RectangleShape2D" id="Earth25"]
+size = Vector2(204, 12)
 
 [node name="MushroomAscent" type="Node2D"]
 script = ExtResource("1")
@@ -57,220 +220,860 @@ material = SubResource("SanctuaryLights")
 centered = false
 texture = ExtResource("5")
 
-[node name="StartCap" type="StaticBody2D" parent="."]
-position = Vector2(430, 620)
-metadata/launch_speed = 740.0
+[node name="SafeGround" type="StaticBody2D" parent="."]
+position = Vector2(600, 850)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeGround"]
+shape = SubResource("SafeFloor")
+
+[node name="GroundArt" type="Sprite2D" parent="SafeGround"]
+texture = ExtResource("12")
+position = Vector2(0, 80)
+
+[node name="StartCap" type="AnimatableBody2D" parent="."]
+position = Vector2(650, 700)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1260.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StartCap"]
-position = Vector2(0, 7)
-shape = SubResource("StartCap")
+position = Vector2(0, 6)
+shape = SubResource("Cap0")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="StartCap"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartCap/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth0")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="StartCap"]
-visible = false
-z_index = -1
-position = Vector2(-277.941176470588, -60.8823529411764)
-scale = Vector2(0.529411764705882, 0.529411764705882)
 texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 1, 1, 1)
 centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
 
-[node name="AmberCap" type="StaticBody2D" parent="."]
-position = Vector2(640, 462)
-metadata/launch_speed = 860.0
+[node name="Step01" type="AnimatableBody2D" parent="."]
+position = Vector2(1010, 330)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1270.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AmberCap"]
-position = Vector2(0, 7)
-shape = SubResource("AmberCap")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step01"]
+position = Vector2(0, 6)
+shape = SubResource("Cap1")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="AmberCap"]
-visible = false
-z_index = -1
-position = Vector2(-133.823529411765, -29.3137254901961)
-scale = Vector2(0.254901960784314, 0.254901960784314)
-texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 0.84, 0.48, 1)
-centered = false
+[node name="Earth" type="StaticBody2D" parent="Step01"]
 
-[node name="VioletCap" type="StaticBody2D" parent="."]
-position = Vector2(470, 250)
-metadata/launch_speed = 980.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VioletCap"]
-position = Vector2(0, 7)
-shape = SubResource("VioletCap")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step01/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth1")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="VioletCap"]
-visible = false
-z_index = -1
-position = Vector2(-138.970588235294, -30.4411764705882)
-scale = Vector2(0.264705882352941, 0.264705882352941)
+[node name="Mushroom" type="Sprite2D" parent="Step01"]
 texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(0.78, 0.62, 1, 1)
 centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
 
-[node name="AmberShelf" type="StaticBody2D" parent="."]
-position = Vector2(270, -50)
-metadata/launch_speed = 850.0
+[node name="Step02" type="AnimatableBody2D" parent="."]
+position = Vector2(570, -40)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1280.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AmberShelf"]
-position = Vector2(0, 7)
-shape = SubResource("AmberShelf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step02"]
+position = Vector2(0, 6)
+shape = SubResource("Cap2")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="AmberShelf"]
-visible = false
-z_index = -1
-position = Vector2(-159.558823529412, -34.9509803921569)
-scale = Vector2(0.303921568627451, 0.303921568627451)
-texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 0.84, 0.48, 1)
-centered = false
+[node name="Earth" type="StaticBody2D" parent="Step02"]
 
-[node name="StarCap" type="StaticBody2D" parent="."]
-position = Vector2(480, -255)
-metadata/launch_speed = 900.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StarCap"]
-position = Vector2(0, 7)
-shape = SubResource("StarCap")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step02/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth2")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="StarCap"]
-visible = false
-z_index = -1
-position = Vector2(-149.264705882353, -32.6960784313725)
-scale = Vector2(0.284313725490196, 0.284313725490196)
+[node name="Mushroom" type="Sprite2D" parent="Step02"]
 texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 0.84, 0.48, 1)
 centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
 
-[node name="VioletSpire" type="StaticBody2D" parent="."]
-position = Vector2(1005, -490)
-metadata/launch_speed = 1020.0
+[node name="Step03" type="AnimatableBody2D" parent="."]
+position = Vector2(180, -410)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1290.0
+metadata/checkpoint = false
+travel = Vector2(55, 18)
+period = 5.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VioletSpire"]
-position = Vector2(0, 7)
-shape = SubResource("VioletSpire")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step03"]
+position = Vector2(0, 6)
+shape = SubResource("Cap3")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="VioletSpire"]
-visible = false
-z_index = -1
-position = Vector2(-159.558823529412, -34.9509803921569)
-scale = Vector2(0.303921568627451, 0.303921568627451)
-texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(0.78, 0.62, 1, 1)
-centered = false
+[node name="Earth" type="StaticBody2D" parent="Step03"]
 
-[node name="RedCap" type="StaticBody2D" parent="."]
-position = Vector2(750, -805)
-metadata/launch_speed = 790.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RedCap"]
-position = Vector2(0, 7)
-shape = SubResource("RedCap")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step03/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth3")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="RedCap"]
-visible = false
-z_index = -1
-position = Vector2(-138.970588235294, -30.4411764705882)
-scale = Vector2(0.264705882352941, 0.264705882352941)
+[node name="Mushroom" type="Sprite2D" parent="Step03"]
 texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 1, 1, 1)
 centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
 
-[node name="AmberSpire" type="StaticBody2D" parent="."]
-position = Vector2(545, -1000)
-metadata/launch_speed = 900.0
+[node name="Step04" type="AnimatableBody2D" parent="."]
+position = Vector2(640, -820)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1300.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AmberSpire"]
-position = Vector2(0, 7)
-shape = SubResource("AmberSpire")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step04"]
+position = Vector2(0, 6)
+shape = SubResource("Cap4")
 one_way_collision = true
 
-[node name="Mushroom" type="Sprite2D" parent="AmberSpire"]
-visible = false
-z_index = -1
-position = Vector2(-149.264705882353, -32.6960784313725)
-scale = Vector2(0.284313725490196, 0.284313725490196)
-texture = ExtResource("8")
-region_enabled = true
-region_rect = Rect2(235, 65, 1065, 910)
-modulate = Color(1, 0.84, 0.48, 1)
-centered = false
+[node name="Earth" type="StaticBody2D" parent="Step04"]
 
-[node name="ShipDeck" type="StaticBody2D" parent="."]
-position = Vector2(740, -1265)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipDeck"]
-position = Vector2(0, 7)
-shape = SubResource("ShipDeck")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step04/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth4")
 one_way_collision = true
 
+[node name="Mushroom" type="Sprite2D" parent="Step04"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
 
-[node name="StarFlower" type="Area2D" parent="."]
-position = Vector2(480, -280)
+[node name="Step05" type="AnimatableBody2D" parent="."]
+position = Vector2(1050, -1230)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1310.0
+metadata/checkpoint = true
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step05"]
+position = Vector2(0, 6)
+shape = SubResource("Cap5")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step05"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step05/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth5")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step05"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step06" type="AnimatableBody2D" parent="."]
+position = Vector2(590, -1640)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1320.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step06"]
+position = Vector2(0, 6)
+shape = SubResource("Cap6")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step06"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step06/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth6")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step06"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step07" type="AnimatableBody2D" parent="."]
+position = Vector2(170, -2050)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1330.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step07"]
+position = Vector2(0, 6)
+shape = SubResource("Cap7")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step07"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step07/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth7")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step07"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step08" type="AnimatableBody2D" parent="."]
+position = Vector2(660, -2460)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1340.0
+metadata/checkpoint = false
+travel = Vector2(55, 18)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step08"]
+position = Vector2(0, 6)
+shape = SubResource("Cap8")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step08"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step08/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth8")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step08"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step09" type="AnimatableBody2D" parent="."]
+position = Vector2(1060, -2870)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1350.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step09"]
+position = Vector2(0, 6)
+shape = SubResource("Cap9")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step09"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step09/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth9")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step09"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step10" type="AnimatableBody2D" parent="."]
+position = Vector2(580, -3310)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1360.0
+metadata/checkpoint = true
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step10"]
+position = Vector2(0, 6)
+shape = SubResource("Cap10")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step10"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step10/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth10")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step10"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step11" type="AnimatableBody2D" parent="."]
+position = Vector2(190, -3750)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1370.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step11"]
+position = Vector2(0, 6)
+shape = SubResource("Cap11")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step11"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step11/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth11")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step11"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step12" type="AnimatableBody2D" parent="."]
+position = Vector2(650, -4190)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1380.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step12"]
+position = Vector2(0, 6)
+shape = SubResource("Cap12")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step12"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step12/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth12")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step12"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step13" type="AnimatableBody2D" parent="."]
+position = Vector2(1040, -4630)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1390.0
+metadata/checkpoint = false
+travel = Vector2(55, 18)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step13"]
+position = Vector2(0, 6)
+shape = SubResource("Cap13")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step13"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step13/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth13")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step13"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step14" type="AnimatableBody2D" parent="."]
+position = Vector2(570, -5070)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step14"]
+position = Vector2(0, 6)
+shape = SubResource("Cap14")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step14"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step14/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth14")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step14"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step15" type="AnimatableBody2D" parent="."]
+position = Vector2(180, -5510)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = true
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step15"]
+position = Vector2(0, 6)
+shape = SubResource("Cap15")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step15"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step15/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth15")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step15"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step16" type="AnimatableBody2D" parent="."]
+position = Vector2(650, -5950)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step16"]
+position = Vector2(0, 6)
+shape = SubResource("Cap16")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step16"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step16/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth16")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step16"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step17" type="AnimatableBody2D" parent="."]
+position = Vector2(1060, -6390)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step17"]
+position = Vector2(0, 6)
+shape = SubResource("Cap17")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step17"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step17/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth17")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step17"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step18" type="AnimatableBody2D" parent="."]
+position = Vector2(590, -6850)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(55, 18)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step18"]
+position = Vector2(0, 6)
+shape = SubResource("Cap18")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step18"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step18/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth18")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step18"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step19" type="AnimatableBody2D" parent="."]
+position = Vector2(170, -7310)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step19"]
+position = Vector2(0, 6)
+shape = SubResource("Cap19")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step19"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step19/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth19")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step19"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step20" type="AnimatableBody2D" parent="."]
+position = Vector2(640, -7770)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = true
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step20"]
+position = Vector2(0, 6)
+shape = SubResource("Cap20")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step20"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step20/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth20")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step20"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step21" type="AnimatableBody2D" parent="."]
+position = Vector2(1040, -8230)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step21"]
+position = Vector2(0, 6)
+shape = SubResource("Cap21")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step21"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step21/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth21")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step21"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step22" type="AnimatableBody2D" parent="."]
+position = Vector2(580, -8690)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step22"]
+position = Vector2(0, 6)
+shape = SubResource("Cap22")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step22"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step22/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth22")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step22"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step23" type="AnimatableBody2D" parent="."]
+position = Vector2(180, -9150)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(55, 18)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step23"]
+position = Vector2(0, 6)
+shape = SubResource("Cap23")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step23"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step23/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth23")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step23"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step24" type="AnimatableBody2D" parent="."]
+position = Vector2(660, -9610)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = false
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step24"]
+position = Vector2(0, 6)
+shape = SubResource("Cap24")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step24"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step24/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth24")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step24"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="Step25" type="AnimatableBody2D" parent="."]
+position = Vector2(1030, -10070)
+script = ExtResource("10")
+sync_to_physics = false
+metadata/launch_speed = 1400.0
+metadata/checkpoint = true
+travel = Vector2(0, 0)
+period = 5.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step25"]
+position = Vector2(0, 6)
+shape = SubResource("Cap25")
+one_way_collision = true
+
+[node name="Earth" type="StaticBody2D" parent="Step25"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step25/Earth"]
+position = Vector2(0, 96)
+shape = SubResource("Earth25")
+one_way_collision = true
+
+[node name="Mushroom" type="Sprite2D" parent="Step25"]
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 40, 450, 450)
+position = Vector2(-138, -66)
+scale = Vector2(0.6, 0.6)
+
+[node name="RewardPlatform" type="StaticBody2D" parent="."]
+position = Vector2(610, -10500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RewardPlatform"]
+position = Vector2(0, 7)
+shape = SubResource("RewardPlatform")
+one_way_collision = true
+
+[node name="GrassIsland" type="Sprite2D" parent="RewardPlatform"]
+texture = ExtResource("12")
+position = Vector2(0, 24)
+scale = Vector2(0.18, 0.18)
+
+[node name="Skateboard" type="Area2D" parent="."]
+position = Vector2(610, -10500)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StarFlower"]
-shape = SubResource("StarTrigger")
-
-[node name="Sprite2D" type="Sprite2D" parent="StarFlower"]
-scale = Vector2(0.055, 0.055)
-texture = ExtResource("6")
-
-[node name="Ship" type="Area2D" parent="."]
-position = Vector2(740, -1265)
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ship"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skateboard"]
 position = Vector2(0, -24)
-shape = SubResource("ShipTrigger")
+shape = SubResource("RewardTrigger")
 
-[node name="Hull" type="Polygon2D" parent="Ship"]
-polygon = PackedVector2Array(-115, -42, -81, -62, -25, -66, 16, -92, 61, -79, 88, -60, 119, -39, 93, -23, 49, -22, 30, -5, -30, -5, -47, -23, -89, -25)
-color = Color(0.19, 0.19, 0.31, 1)
+[node name="Board" type="Sprite2D" parent="Skateboard"]
+texture = ExtResource("13")
+position = Vector2(0, -26)
+scale = Vector2(0.07, 0.07)
 
-[node name="HullHighlight" type="Polygon2D" parent="Ship"]
-polygon = PackedVector2Array(-109, -42, -79, -58, -23, -61, 16, -86, 56, -75, 103, -49, 58, -53, -68, -37)
-color = Color(0.47, 0.51, 0.63, 1)
+[node name="Storm0" type="Area2D" parent="."]
+position = Vector2(600, -630.0)
+script = ExtResource("11")
+travel = Vector2(210, 22)
+period = 5.4
+phase = 0.0
 
-[node name="Canopy" type="Polygon2D" parent="Ship"]
-polygon = PackedVector2Array(-8, -62, 20, -80, 52, -71, 69, -58)
-color = Color(0.37, 0.82, 0.78, 1)
+[node name="Storm1" type="Area2D" parent="."]
+position = Vector2(600, -2270.0)
+script = ExtResource("11")
+travel = Vector2(260, 22)
+period = 5.590000000000001
+phase = 0.9
 
-[node name="BoardingLight" type="Polygon2D" parent="Ship"]
-polygon = PackedVector2Array(-24, -19, 24, -19, 27, -9, -27, -9)
-color = Color(1, 0.69, 0.27, 1)
+[node name="Storm2" type="Area2D" parent="."]
+position = Vector2(600, -3985.0)
+script = ExtResource("11")
+travel = Vector2(210, 22)
+period = 5.78
+phase = 1.8
 
-[node name="DeckArt" type="Polygon2D" parent="Ship"]
-polygon = PackedVector2Array(-93, 0, 93, 0, 83, 9, -82, 9)
-color = Color(0.61, 0.66, 0.75, 1)
+[node name="Storm3" type="Area2D" parent="."]
+position = Vector2(600, -5305.0)
+script = ExtResource("11")
+travel = Vector2(260, 22)
+period = 5.970000000000001
+phase = 2.7
+
+[node name="Storm4" type="Area2D" parent="."]
+position = Vector2(600, -7095.0)
+script = ExtResource("11")
+travel = Vector2(210, 22)
+period = 6.16
+phase = 3.6
+
+[node name="Storm5" type="Area2D" parent="."]
+position = Vector2(600, -8935.0)
+script = ExtResource("11")
+travel = Vector2(260, 22)
+period = 6.3500000000000005
+phase = 4.5
+
+[node name="Storm6" type="Area2D" parent="."]
+position = Vector2(600, -9855.0)
+script = ExtResource("11")
+travel = Vector2(210, 22)
+period = 6.540000000000001
+phase = 5.4
 
 [node name="Player" parent="." instance=ExtResource("2")]
-position = Vector2(430, 580)
-fall_limit = 960.0
+position = Vector2(430, 765)
+fall_limit = 1200.0
+normal_move_speed = 360.0
+boosted_move_speed = 520.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 2
+
+[node name="ShockFlash" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.76, 0.70, 1.0, 0.0)
 
 [node name="Complete" type="ColorRect" parent="UI"]
 visible = false
@@ -280,15 +1083,13 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.07, 0.04, 0.10, 0.86)
 
-[node name="Title" type="Label" parent="UI/Complete"]
-anchor_top = 0.5
+[node name="RewardImage" type="TextureRect" parent="UI/Complete"]
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -50.0
-theme_override_colors/font_color = Color(1, 0.77, 0.50, 1)
-theme_override_font_sizes/font_size = 66
-text = "LEVEL 2 COMPLETE"
-horizontal_alignment = 1
+anchor_bottom = 1.0
+texture = ExtResource("14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
-[connection signal="body_entered" from="StarFlower" to="." method="_on_star_flower_body_entered"]
-[connection signal="body_entered" from="Ship" to="." method="_on_ship_body_entered"]
+[connection signal="body_entered" from="Skateboard" to="." method="_on_skateboard_body_entered"]

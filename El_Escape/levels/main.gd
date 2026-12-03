@@ -1,5 +1,8 @@
 extends Node2D
 
+const FAILURE_SCREEN = preload("res://scripts/failure_screen.gd")
+var failure_screen: CanvasLayer
+
 # EN: Controls the Level 1 prototype, its hazards, and the handoff to Level 2.
 # ES: Controla el prototipo del nivel 1, sus peligros y la transición al nivel 2.
 const NEXT_LEVEL := "res://levels/relay.tscn"
@@ -16,6 +19,8 @@ var final_camera_tween: Tween
 # EN: Duplicate the music stream before setting loop points for this level.
 # ES: Duplica la pista de música antes de configurar su repetición para este nivel.
 func _ready() -> void:
+	failure_screen = FAILURE_SCREEN.new()
+	add_child(failure_screen)
 	var music: AudioStreamWAV = $LevelMusic.stream.duplicate()
 	music.loop_end = roundi(music.get_length() * music.mix_rate)
 	music.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -61,6 +66,11 @@ func _on_pantano_body_entered(body: Node2D) -> void:
 # EN: Reset the player, pickup, timer, and final challenge so the route can be retried.
 # ES: Reinicia al jugador, la estrella, el temporizador y el reto final para volver a intentar el recorrido.
 func respawn_player() -> void:
+	if level_complete or failure_screen.active:
+		return
+	failure_screen.show_failure(_reset_player)
+
+func _reset_player() -> void:
 	$Player.global_position = $Player.spawn_position
 	$Player.velocity = Vector2.ZERO
 	$Player.reset_star_boost()
@@ -153,7 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not $UI/CompletionScreen.visible:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ENTER:
-		get_tree().change_scene_to_file(NEXT_LEVEL)
+		get_tree().change_scene_to_file("res://levels/gloves_story.tscn")
 	elif event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
 
@@ -183,16 +193,16 @@ func _play_completion_animation() -> void:
 	var camera: Camera2D = $Player/Camera2D
 	var original_scale: Vector2 = gloves.scale
 	var celebration = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	celebration.tween_property(camera, "zoom", $Player.normal_camera_zoom * 1.15, 1.1)
-	celebration.parallel().tween_property(camera, "offset", default_camera_offset, 1.1)
-	celebration.parallel().tween_property(gloves, "position", gloves.position + Vector2(0, -18), 1.1)
-	celebration.parallel().tween_property(gloves, "scale", original_scale * 1.15, 1.1)
-	celebration.parallel().tween_property(gloves, "modulate", Color(1.8, 1.5, 1.1, 1), 0.65)
-	celebration.tween_property(gloves, "modulate", Color.WHITE, 0.45)
-	celebration.tween_interval(0.35)
+	celebration.tween_property(camera, "zoom", $Player.normal_camera_zoom * 1.15, 0.4)
+	celebration.parallel().tween_property(camera, "offset", default_camera_offset, 0.4)
+	celebration.parallel().tween_property(gloves, "position", gloves.position + Vector2(0, -18), 0.4)
+	celebration.parallel().tween_property(gloves, "scale", original_scale * 1.15, 0.4)
+	celebration.parallel().tween_property(gloves, "modulate", Color(1.8, 1.5, 1.1, 1), 0.25)
+	celebration.tween_property(gloves, "modulate", Color.WHITE, 0.15)
+	celebration.tween_interval(0.1)
 	celebration.tween_callback(func():
 		screen.modulate.a = 0.0
 		screen.show()
 	)
-	celebration.tween_property(screen, "modulate:a", 1.0, 0.9)
-	celebration.parallel().tween_property($LevelMusic, "volume_db", -22.0, 0.9)
+	celebration.tween_property(screen, "modulate:a", 1.0, 0.3)
+	celebration.parallel().tween_property($LevelMusic, "volume_db", -22.0, 0.3)

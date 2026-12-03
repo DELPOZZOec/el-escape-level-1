@@ -20,6 +20,7 @@ var is_tiny := false
 # ES: Ajusta la caja de colisión pequeña sin modificar el recurso de tamaño normal.
 func _ready() -> void:
 	tiny_shape.size = normal_shape.size * TINY_SCALE
+	speed = normal_move_speed
 
 @onready var normal_camera_zoom: Vector2 = $Camera2D.zoom
 
@@ -70,6 +71,8 @@ var jump_buffer := 0.0
 # EN: Each level can override star jump strength in the Inspector.
 # ES: Cada nivel puede ajustar la fuerza del salto con estrella desde el inspector.
 @export var star_jump_velocity := -500.0
+@export var normal_move_speed := 220.0
+@export var boosted_move_speed := 420.0
 var speed = 220.0
 var jump_velocity = -500.0
 
@@ -164,7 +167,7 @@ func _physics_process(delta):
 # ES: Inicia la mejora temporal de velocidad. La actualización de física aplica la caja de colisión pequeña.
 func activate_star_boost() -> void:
 	star_time_left = STAR_DURATION
-	speed = BOOST_SPEED
+	speed = boosted_move_speed
 	jump_velocity = star_jump_velocity
 
 
@@ -176,7 +179,7 @@ func _update_star_boost(delta: float) -> void:
 		if star_time_left > 0.0:
 			_set_tiny(true)
 			return
-	speed = NORMAL_SPEED
+	speed = normal_move_speed
 	jump_velocity = NORMAL_JUMP
 	if is_tiny and not ledge_hanging and not ledge_climbing and _has_room_to_grow():
 		_set_tiny(false)
@@ -210,5 +213,5 @@ func reset_star_boost() -> void:
 	ledge_climbing = false
 	jump_buffer = 0.0
 	star_time_left = 0.0
-	speed = NORMAL_SPEED
+	speed = normal_move_speed
 	jump_velocity = NORMAL_JUMP
