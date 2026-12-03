@@ -1,4 +1,6 @@
 extends Control
+const Progress = preload("res://scripts/game_progress.gd")
+var unlock_button: Button
 const State = preload("res://scripts/gallery_state.gd")
 var root_box: VBoxContainer
 var art: TextureRect
@@ -34,13 +36,16 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
 	root_box.add_child(title)
-	var names := ["Guantes · Pantalla de desbloqueo", "Guantes · Historia de Zeta", "Skateboard · Pantalla de desbloqueo", "Skateboard · Historia de Zeta", "Zeta · Poses y movimientos", "Walkman · Pantalla de desbloqueo", "Walkman · Levitación de Zeta", "Cómic introductorio", "Volver al mapa · World map"]
+	var names := ["Guantes · Pantalla de desbloqueo", "Guantes · Historia de Zeta", "Skateboard · Pantalla de desbloqueo", "Skateboard · Historia de Zeta", "Zeta · Poses y movimientos", "Walkman · Pantalla de desbloqueo", "Walkman · Levitación de Zeta", "Cómic introductorio", "Desbloquear todos los niveles · Unlock all levels", "Volver al mapa · World map"]
 	for i in names.size():
 		var button := Button.new()
 		button.text = names[i]
 		button.custom_minimum_size.y = 44
 		button.pressed.connect(_select.bind(i))
 		root_box.add_child(button)
+		if i == 8:
+			unlock_button = button
+			_update_unlock_button()
 	art_back = Button.new()
 	art_back.text = "← Volver a Extras · Back"
 	add_child(art_back)
@@ -77,6 +82,11 @@ func _select(index: int) -> void:
 			State.preview_return = true
 			get_tree().change_scene_to_file("res://levels/intro_comic.tscn")
 		8:
+			if Progress.unlock_all():
+				_update_unlock_button()
+			else:
+				unlock_button.text = "No se pudo guardar · Try again"
+		9:
 			get_tree().change_scene_to_file("res://levels/world_map.tscn")
 
 func _open_art() -> void:
@@ -105,3 +115,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_close_art()
 		else:
 			get_tree().change_scene_to_file("res://levels/world_map.tscn")
+
+func _update_unlock_button() -> void:
+	if Progress.unlocked() == Progress.LEVELS.size():
+		unlock_button.text = "Todos los niveles desbloqueados · All levels unlocked"
+		unlock_button.disabled = true

@@ -30,3 +30,9 @@ static func reset() -> void:
 	save.set_value("progress", "completed", 0)
 	save.set_value("progress", "unlocked", 1)
 	save.save(save_path)
+
+static func unlock_all() -> bool:
+	var save := ConfigFile.new()
+	save.load(save_path)
+	save.set_value("progress", "unlocked", LEVELS.size())
+	return save.save(save_path) == OK
