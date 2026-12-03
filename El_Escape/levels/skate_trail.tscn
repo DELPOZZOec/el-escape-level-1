@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/skate_trail.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world_background.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/relay_forest.png" id="3"]
+[ext_resource type="Script" path="res://scripts/skate_rider.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/skate_effects.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/zeta/skateboard/riding.png" id="6"]
+[ext_resource type="AudioStream" path="res://audio/zeta-game-music.wav" id="7"]
+
+[sub_resource type="CapsuleShape2D" id="RiderShape"]
+radius = 14.0
+height = 56.0
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 11.0
+bg_color = Color(0.095, 0.069, 0.14, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.37, 0.56, 0.84)
+
+[sub_resource type="StyleBoxFlat" id="ProgressBackground"]
+bg_color = Color(0.27, 0.22, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="ProgressFill"]
+bg_color = Color(1, 0.72, 0.44, 1)
+
+[node name="SkateTrail" type="Node2D"]
+script = ExtResource("1")
+
+[node name="WorldBackground" type="CanvasLayer" parent="."]
+layer = -10
+script = ExtResource("2")
+visible_height_ratio = 0.88
+
+[node name="Landscape" type="Sprite2D" parent="WorldBackground"]
+centered = false
+texture = ExtResource("3")
+
+[node name="Effects" type="Node2D" parent="."]
+script = ExtResource("5")
+
+[node name="Rider" type="CharacterBody2D" parent="."]
+position = Vector2(130, 397)
+floor_snap_length = 16.0
+floor_constant_speed = true
+script = ExtResource("4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rider"]
+position = Vector2(0, -28)
+shape = SubResource("RiderShape")
+
+[node name="Visuals" type="Node2D" parent="Rider"]
+
+[node name="Pose" type="Sprite2D" parent="Rider/Visuals"]
+texture_filter = 4
+position = Vector2(0, -41)
+scale = Vector2(0.068333, 0.068333)
+texture = ExtResource("6")
+
+[node name="Camera2D" type="Camera2D" parent="Rider"]
+offset = Vector2(115, -75)
+zoom = Vector2(1.22, 1.22)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+volume_db = -12.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Info" type="Panel" parent="UI"]
+offset_left = 24.0
+offset_top = 23.0
+offset_right = 361.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Title" type="Label" parent="UI/Info"]
+offset_left = 13.0
+offset_top = 8.0
+theme_override_colors/font_color = Color(1, 0.72, 0.44, 1)
+theme_override_font_sizes/font_size = 19
+text = "FUNGAL DOWNHILL"
+
+[node name="Stats" type="Label" parent="UI/Info"]
+offset_left = 13.0
+offset_top = 35.0
+theme_override_colors/font_color = Color(0.98, 0.90, 0.81, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Progress" type="ProgressBar" parent="UI/Info"]
+offset_left = 14.0
+offset_top = 65.0
+offset_right = 323.0
+offset_bottom = 69.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("ProgressBackground")
+theme_override_styles/fill = SubResource("ProgressFill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Controls" type="Label" parent="UI"]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -39.0
+offset_bottom = -15.0
+theme_override_colors/font_color = Color(1, 0.89, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.14, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "A / D or arrows  Skate      Space  Ollie      X  Air spin      R  Restart"
+
+[node name="Notice" type="Label" parent="UI"]
+modulate = Color(1, 1, 1, 0)
+anchor_right = 1.0
+offset_top = 125.0
+theme_override_colors/font_color = Color(0.70, 1, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.14, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Complete" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.04, 0.10, 0.84)
+
+[node name="Title" type="Label" parent="UI/Complete"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -90.0
+theme_override_colors/font_color = Color(1, 0.77, 0.50, 1)
+theme_override_font_sizes/font_size = 66
+text = "RELAY REACHED"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="UI/Complete"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 9.0
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Replay" type="Label" parent="UI/Complete"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 58.0
+theme_override_colors/font_color = Color(0.72, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 19
+text = "R to skate again"
+horizontal_alignment = 1
