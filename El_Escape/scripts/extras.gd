@@ -26,19 +26,19 @@ func _ready() -> void:
 	add_child(root_box)
 	root_box.anchor_left = 0.25
 	root_box.anchor_right = 0.75
-	root_box.anchor_top = 0.14
-	root_box.anchor_bottom = 0.88
-	root_box.add_theme_constant_override("separation", 16)
+	root_box.anchor_top = 0.07
+	root_box.anchor_bottom = 0.95
+	root_box.add_theme_constant_override("separation", 10)
 	var title := Label.new()
 	title.text = "EXTRAS · ZETA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
 	root_box.add_child(title)
-	var names := ["Guantes · Pantalla de desbloqueo", "Guantes · Historia de Zeta", "Skateboard · Pantalla de desbloqueo", "Skateboard · Historia de Zeta", "Zeta · Poses y movimientos", "Volver al mapa · World map"]
+	var names := ["Guantes · Pantalla de desbloqueo", "Guantes · Historia de Zeta", "Skateboard · Pantalla de desbloqueo", "Skateboard · Historia de Zeta", "Zeta · Poses y movimientos", "Walkman · Pantalla de desbloqueo", "Walkman · Levitación de Zeta", "Cómic introductorio", "Volver al mapa · World map"]
 	for i in names.size():
 		var button := Button.new()
 		button.text = names[i]
-		button.custom_minimum_size.y = 52
+		button.custom_minimum_size.y = 44
 		button.pressed.connect(_select.bind(i))
 		root_box.add_child(button)
 	art_back = Button.new()
@@ -53,8 +53,8 @@ func _ready() -> void:
 
 func _select(index: int) -> void:
 	match index:
-		0, 2:
-			art.texture = load("res://assets/backgrounds/" + ("level_completed.png" if index == 0 else "skateboard_completed.png"))
+		0, 2, 5:
+			art.texture = load("res://assets/backgrounds/" + ({0: "level_completed.png", 2: "skateboard_completed.png", 5: "walkman_completed.png"}[index]))
 			_open_art()
 		1, 3:
 			State.preview_return = true
@@ -70,7 +70,13 @@ func _select(index: int) -> void:
 			art.texture = poses[0]
 			cycling = true
 			_open_art()
-		5:
+		6:
+			State.preview_return = true
+			get_tree().change_scene_to_file("res://levels/walkman_story.tscn")
+		7:
+			State.preview_return = true
+			get_tree().change_scene_to_file("res://levels/intro_comic.tscn")
+		8:
 			get_tree().change_scene_to_file("res://levels/world_map.tscn")
 
 func _open_art() -> void:

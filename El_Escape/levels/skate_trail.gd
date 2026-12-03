@@ -58,6 +58,7 @@ const FINAL_ROAD := [
 ]
 var final_challenge := false
 var pendulum_time := 0.0
+var walkman_pickup: Sprite2D
 var failure_screen: CanvasLayer
 var finished := false
 var ride_time := 0.0
@@ -73,6 +74,15 @@ var message_time := 0.0
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	walkman_pickup = Sprite2D.new()
+	walkman_pickup.texture = load("res://assets/pickups/walkman.png")
+	walkman_pickup.position = FINAL_GOAL + Vector2(20, -48)
+	if walkman_pickup.texture:
+		walkman_pickup.scale = Vector2.ONE * (84.0 / walkman_pickup.texture.get_width())
+	add_child(walkman_pickup)
+	var hover := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	hover.tween_property(walkman_pickup, "position:y", walkman_pickup.position.y - 8.0, 0.9)
+	hover.tween_property(walkman_pickup, "position:y", walkman_pickup.position.y, 0.9)
 	failure_screen = preload("res://scripts/failure_screen.gd").new()
 	add_child(failure_screen)
 	# EN: Build the floor from the same points used to draw the trail.
@@ -223,15 +233,16 @@ func _finish_ride() -> void:
 	$UI/Complete/Result.text = "%s   /   %d of %d spores   /   Spins %d" % [
 		_format_time(), effects.collected.size(), SPORES.size(), spins
 	]
-	var choices = preload("res://scripts/level_choices.gd").new()
-	add_child(choices)
-	choices.show_choices(3, "")
+	preload("res://scripts/game_progress.gd").complete_level(3)
+	walkman_pickup.hide()
 	var overlay: ColorRect = $UI/Complete
 	overlay.modulate.a = 0.0
 	overlay.show()
 	var finish_fade := create_tween().set_parallel(true)
 	finish_fade.tween_property(overlay, "modulate:a", 1.0, 0.4)
 	finish_fade.tween_property($LevelMusic, "volume_db", -24.0, 0.6)
+	finish_fade.chain().tween_interval(0.6)
+	finish_fade.chain().tween_callback(func(): get_tree().change_scene_to_file("res://levels/walkman_story.tscn"))
 
 
 func _format_time() -> String:

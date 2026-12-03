@@ -1,55 +1,45 @@
 extends Control
-
-const PAGE_DIRECTORY := "res://assets/comic/intro/"
-const NEXT_SCENE := "res://levels/main.tscn"
-var pages: Array[String] = []
-var page := 0
-var elapsed := 0.0
-var picture: TextureRect
+const State = preload("res://scripts/gallery_state.gd")
+var video: VideoStreamPlayer
+var transitioning := false
 
 func _ready() -> void:
-	for filename in DirAccess.get_files_at(PAGE_DIRECTORY):
-		if filename.get_extension().to_lower() in ["png", "jpg", "jpeg", "webp"]:
-			pages.append(filename)
-	pages.sort()
-	if pages.is_empty():
-		push_warning("Original intro comic pages are missing from " + PAGE_DIRECTORY)
-		_start_game.call_deferred()
-		return
 	var background := ColorRect.new()
 	background.color = Color.BLACK
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	picture = TextureRect.new()
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(picture)
-	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_show_page()
+	video = VideoStreamPlayer.new()
+	video.expand = true
+	video.stream = load("res://assets/comic/intro/el_escape_intro.ogv")
+	add_child(video)
+	video.finished.connect(_start_game)
+	resized.connect(_fit_video)
+	_fit_video()
+	video.play()
+	var skip := Button.new()
+	skip.text = "Saltar intro · Skip  [Esc]"
+	add_child(skip)
+	skip.anchor_left = 0.72
+	skip.anchor_right = 0.98
+	skip.anchor_top = 0.92
+	skip.anchor_bottom = 0.98
+	skip.pressed.connect(_start_game)
 
-func _show_page() -> void:
-	elapsed = 0.0
-	picture.texture = load(PAGE_DIRECTORY + pages[page])
-
-func _process(delta: float) -> void:
-	elapsed += delta
+func _fit_video() -> void:
+	var fitted := Vector2(minf(size.x, size.y * 16.0 / 9.0), minf(size.y, size.x * 9.0 / 16.0))
+	video.size = fitted
+	video.position = (size - fitted) * 0.5
 
 func _unhandled_input(event: InputEvent) -> void:
-	if pages.is_empty() or elapsed < 0.2:
-		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_start_game()
-	elif event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
-		get_viewport().set_input_as_handled()
-		page += 1
-		if page >= pages.size():
-			_start_game()
-		else:
-			_show_page()
 
 func _start_game() -> void:
-	set_process_unhandled_input(false)
-	get_tree().change_scene_to_file(NEXT_SCENE)
+	if transitioning:
+		return
+	transitioning = true
+	var preview := State.preview_return
+	State.preview_return = false
+	get_tree().change_scene_to_file("res://levels/extras.tscn" if preview else "res://levels/main.tscn")
