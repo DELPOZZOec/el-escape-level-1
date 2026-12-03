@@ -1,0 +1,843 @@
+[gd_scene format=3 uid="uid://b4a1fxj8te7q6"]
+
+[ext_resource type="PackedScene" uid="uid://br8224oqx3yit" path="res://player.tscn" id="1_2262g"]
+[ext_resource type="Script" uid="uid://b1uq53rxf51xa" path="res://levels/main.gd" id="1_wdj6m"]
+[ext_resource type="Texture2D" uid="uid://clru54eriyoef" path="res://assets/backgrounds/mushroom_world.png" id="3_world_texture"]
+[ext_resource type="Script" uid="uid://clet87g8i0bja" path="res://scripts/world_background.gd" id="4_world_script"]
+[ext_resource type="Texture2D" uid="uid://cjremidjt1pyk" path="res://assets/pickups/starflower.png" id="6_starflower"]
+[ext_resource type="Texture2D" uid="uid://cqomdc0suoae6" path="res://assets/terrain/level1.png" id="7_terrain"]
+[ext_resource type="Texture2D" uid="uid://clfsm80h34we0" path="res://assets/zeta/actions/sheet.png" id="8_clean_sheet"]
+[ext_resource type="Texture2D" uid="uid://d3aj70x3t0xru" path="res://assets/terrain/swamps.png" id="9_swamps"]
+[ext_resource type="Texture2D" uid="uid://ctj142s2pe6d0" path="res://assets/hazards/blue_spikes.png" id="10_blue_spikes"]
+[ext_resource type="Texture2D" uid="uid://8u0wusw1a6pe" path="res://assets/terrain/launch_mushroom.png" id="11_launch_art"]
+[ext_resource type="Texture2D" uid="uid://cssvxf16hcvcb" path="res://assets/pickups/gloves.png" id="14_gloves"]
+[ext_resource type="Script" uid="uid://b3g6tv84d582g" path="res://scripts/floating_pickup.gd" id="15_floating_pickup"]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_completed.png" id="16_completed"]
+
+[ext_resource type="AudioStream" path="res://audio/zeta-game-music.wav" id="17_level_music"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ubhb"]
+size = Vector2(512, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_clean_long"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(20, 505, 925, 322)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifaiv"]
+size = Vector2(505, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_terrain_long"]
+atlas = ExtResource("7_terrain")
+region = Rect2(15, 0, 935, 414)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5k4jt"]
+size = Vector2(350.5, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_clean_medium"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(965, 575, 290, 225)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_terrain_medium"]
+atlas = ExtResource("7_terrain")
+region = Rect2(966, 0, 410, 450)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qy63d"]
+size = Vector2(325, 30.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6et1j"]
+size = Vector2(98.5, 30.5)
+
+[sub_resource type="AtlasTexture" id="Atlas_clean_small"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(1290, 575, 220, 225)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_etqu2"]
+size = Vector2(142.70313, 13.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqxrq"]
+size = Vector2(233, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jw1n3"]
+size = Vector2(223.625, 30.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fput"]
+atlas = ExtResource("7_terrain")
+region = Rect2(966, 0, 410, 450)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2262g"]
+size = Vector2(665, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fput"]
+size = Vector2(532.6623, 32.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wdj6m"]
+size = Vector2(348.5, 4.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8qe7"]
+size = Vector2(102.75, 10.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1504"]
+size = Vector2(72.3071, 3.8125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7dyn"]
+size = Vector2(72.3071, 3.8125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw1n3"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(1290, 575, 220, 225)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdh4e"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(1290, 575, 220, 225)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7dyn"]
+atlas = ExtResource("8_clean_sheet")
+region = Rect2(1290, 575, 220, 225)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdh4e"]
+size = Vector2(72.3071, 3.8125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tks0j"]
+size = Vector2(48, 49)
+
+[sub_resource type="AtlasTexture" id="Atlas_spikes_compact"]
+atlas = ExtResource("10_blue_spikes")
+region = Rect2(1320, 85, 195, 203)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppyfq"]
+size = Vector2(220, 46)
+
+[sub_resource type="AtlasTexture" id="Atlas_swamp_wide"]
+atlas = ExtResource("9_swamps")
+region = Rect2(20, 500, 705, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_swamp_medium"]
+atlas = ExtResource("9_swamps")
+region = Rect2(740, 490, 555, 260)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hstlm"]
+size = Vector2(190, 18)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_timer_card"]
+content_margin_left = 16.0
+content_margin_top = 28.0
+content_margin_right = 16.0
+content_margin_bottom = 30.0
+bg_color = Color(0.065, 0.018, 0.105, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.69, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.35, 0.04, 0.55, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_timer_track"]
+bg_color = Color(0.28, 0.07, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_timer_fill"]
+bg_color = Color(1, 0.8, 0.22, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pl23"]
+size = Vector2(81, 7.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_approach_left"]
+size = Vector2(232, 40)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_final_view"]
+size = Vector2(245, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_approach_right"]
+size = Vector2(315, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_final_darkflower"]
+size = Vector2(64, 52)
+
+[sub_resource type="AtlasTexture" id="Atlas_spikes_wide"]
+atlas = ExtResource("10_blue_spikes")
+region = Rect2(895, 25, 420, 263)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_final_poison"]
+size = Vector2(53, 38)
+
+[sub_resource type="AtlasTexture" id="Atlas_swamp_small"]
+atlas = ExtResource("9_swamps")
+region = Rect2(1320, 500, 205, 253)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_final"]
+size = Vector2(340, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_final_fall"]
+size = Vector2(230, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_finish"]
+size = Vector2(52, 30)
+
+[sub_resource type="AtlasTexture" id="Atlas_finish_gloves"]
+atlas = ExtResource("14_gloves")
+region = Rect2(200, 210, 1110, 600)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="StarTunnelRoof"]
+size = Vector2(90, 16)
+
+[node name="Main" type="Node2D" unique_id=277956328]
+script = ExtResource("1_wdj6m")
+
+[node name="WorldBackground" type="CanvasLayer" parent="." unique_id=1440227151]
+layer = -10
+script = ExtResource("4_world_script")
+
+[node name="Landscape" type="Sprite2D" parent="WorldBackground" unique_id=1026254986]
+texture = ExtResource("3_world_texture")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=200546863]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=799693969]
+position = Vector2(234, 618)
+shape = SubResource("RectangleShape2D_8ubhb")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground/CollisionShape2D" unique_id=644590230]
+z_index = -1
+position = Vector2(-256, -84.28108)
+scale = Vector2(0.5535135, 0.5535135)
+texture = SubResource("Atlas_clean_long")
+centered = false
+
+[node name="Ground8" type="StaticBody2D" parent="." unique_id=1471819222]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground8" unique_id=425632540]
+position = Vector2(1944, 875)
+shape = SubResource("RectangleShape2D_ifaiv")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground8/CollisionShape2D" unique_id=353002160]
+z_index = -1
+position = Vector2(-252.5, -156.123)
+scale = Vector2(0.54010695, 0.54010695)
+texture = SubResource("Atlas_terrain_long")
+centered = false
+
+[node name="StarTunnel" type="StaticBody2D" parent="."]
+position = Vector2(2030, 795)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StarTunnel"]
+shape = SubResource("StarTunnelRoof")
+
+[node name="Roof" type="Polygon2D" parent="StarTunnel"]
+polygon = PackedVector2Array(-45, -8, 45, -8, 45, 8, -45, 8)
+color = Color(0.33, 0.19, 0.44, 1)
+
+[node name="Trim" type="Polygon2D" parent="StarTunnel"]
+polygon = PackedVector2Array(-45, 4, 45, 4, 45, 8, -45, 8)
+color = Color(0.95, 0.67, 0.27, 1)
+
+[node name="Ground9" type="StaticBody2D" parent="." unique_id=1669314537]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground9" unique_id=1926375047]
+position = Vector2(2623.25, 867)
+shape = SubResource("RectangleShape2D_5k4jt")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground9/CollisionShape2D" unique_id=1586982082]
+z_index = -1
+position = Vector2(-175.25, -82.30173)
+scale = Vector2(1.2086207, 1.2086207)
+texture = SubResource("Atlas_clean_medium")
+centered = false
+
+[node name="Ground10" type="StaticBody2D" parent="." unique_id=864375235]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground10" unique_id=1371404653]
+position = Vector2(3376, 860)
+shape = SubResource("RectangleShape2D_5k4jt")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground10/CollisionShape2D" unique_id=1709877971]
+z_index = -1
+position = Vector2(-180, -235)
+scale = Vector2(0.85487807, 0.85487807)
+texture = SubResource("Atlas_terrain_medium")
+centered = false
+
+[node name="Ground11" type="StaticBody2D" parent="." unique_id=518066768]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground11" unique_id=167506895]
+position = Vector2(3787, 654.25)
+shape = SubResource("RectangleShape2D_qy63d")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground11/CollisionShape2D" unique_id=319525006]
+z_index = -1
+position = Vector2(-162.5, -197.56708)
+scale = Vector2(0.79268295, 0.79268295)
+texture = SubResource("Atlas_terrain_medium")
+centered = false
+
+[node name="Ground12" type="StaticBody2D" parent="." unique_id=1000780965]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground12" unique_id=195314549]
+position = Vector2(3198, 500)
+shape = SubResource("RectangleShape2D_qy63d")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground12/CollisionShape2D" unique_id=616294750]
+z_index = -1
+position = Vector2(-162, -35.000015)
+scale = Vector2(1.1206896, 0.85988486)
+texture = SubResource("Atlas_clean_medium")
+centered = false
+
+[node name="Ground13" type="StaticBody2D" parent="." unique_id=1437440634]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground13" unique_id=1059595325]
+position = Vector2(2830, 333)
+shape = SubResource("RectangleShape2D_6et1j")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground13/CollisionShape2D" unique_id=736029074]
+z_index = -1
+position = Vector2(-49.25, -30.920454)
+scale = Vector2(0.44772726, 0.44772726)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground14" type="StaticBody2D" parent="." unique_id=755701209]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground14" unique_id=1813522407]
+position = Vector2(2556.625, 330)
+shape = SubResource("RectangleShape2D_etqu2")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground14/CollisionShape2D" unique_id=1657199419]
+z_index = -1
+position = Vector2(-71.35156, -29.51527)
+scale = Vector2(0.6486506, 0.6486506)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground15" type="StaticBody2D" parent="." unique_id=2298004]
+position = Vector2(2406, 231)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground15" unique_id=806943930]
+position = Vector2(-44.351563, 36)
+shape = SubResource("RectangleShape2D_etqu2")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground15/CollisionShape2D" unique_id=952580857]
+z_index = -1
+position = Vector2(-71.35156, -29.51527)
+scale = Vector2(0.6486506, 0.6486506)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground17" type="StaticBody2D" parent="." unique_id=493880692]
+position = Vector2(1821, 165)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground17" unique_id=1919901404]
+position = Vector2(57, 42)
+shape = SubResource("RectangleShape2D_etqu2")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground17/CollisionShape2D" unique_id=158546212]
+z_index = -1
+position = Vector2(-180.99994, -118.000015)
+scale = Vector2(0.22005212, 0.23046874)
+texture = ExtResource("11_launch_art")
+centered = false
+
+[node name="BoostGoal" type="StaticBody2D" parent="." unique_id=560144291]
+position = Vector2(1730, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoostGoal" unique_id=1050325242]
+position = Vector2(-77, 45.8125)
+shape = SubResource("RectangleShape2D_etqu2")
+
+[node name="TerrainArt" type="Sprite2D" parent="BoostGoal/CollisionShape2D" unique_id=1393990717]
+z_index = -1
+position = Vector2(-71.35156, -29.51527)
+scale = Vector2(0.6486506, 0.6486506)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="GoalTrigger" type="Area2D" parent="BoostGoal" unique_id=195131823]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoostGoal/GoalTrigger" unique_id=1538062871]
+position = Vector2(-78, 40)
+shape = SubResource("RectangleShape2D_mqxrq")
+
+[node name="Ground16" type="StaticBody2D" parent="." unique_id=99270399]
+position = Vector2(2164, 168)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground16" unique_id=1239358436]
+position = Vector2(-35.1875, 36)
+shape = SubResource("RectangleShape2D_jw1n3")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground16/CollisionShape2D" unique_id=640008972]
+z_index = -1
+position = Vector2(-111.8125, -140.69817)
+scale = Vector2(0.54542685, 0.54542685)
+texture = SubResource("Atlas_terrain_medium")
+centered = false
+
+[node name="TerrainArt2" type="Sprite2D" parent="Ground16/CollisionShape2D" unique_id=659419569]
+z_index = -1
+position = Vector2(-2142.8125, -80)
+scale = Vector2(0.37317073, 0.42666668)
+texture = SubResource("AtlasTexture_1fput")
+centered = false
+
+[node name="Ground2" type="StaticBody2D" parent="." unique_id=966653655]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2" unique_id=590816414]
+position = Vector2(923.5, 605.5)
+shape = SubResource("RectangleShape2D_2262g")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground2/CollisionShape2D" unique_id=1860455735]
+z_index = -1
+position = Vector2(-360, -212.50003)
+scale = Vector2(0.7475936, 0.7394999)
+texture = SubResource("Atlas_terrain_long")
+centered = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground2" unique_id=402491460]
+position = Vector2(857.9999, 566.99994)
+rotation = 0.06981317
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_1fput")
+
+[node name="Ground3" type="StaticBody2D" parent="." unique_id=772916348]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3" unique_id=584448098]
+position = Vector2(1480, 504)
+shape = SubResource("RectangleShape2D_wdj6m")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground3/CollisionShape2D" unique_id=518461380]
+z_index = -1
+position = Vector2(-189, -32.00001)
+scale = Vector2(1.2017242, 1.2017242)
+texture = SubResource("Atlas_clean_medium")
+centered = false
+
+[node name="Ground4" type="StaticBody2D" parent="." unique_id=750698320]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4" unique_id=684135298]
+position = Vector2(1620, 382)
+shape = SubResource("RectangleShape2D_l8qe7")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground4/CollisionShape2D" unique_id=1782213104]
+z_index = -1
+position = Vector2(-53, -12)
+scale = Vector2(0.46704546, 0.46704546)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground5" type="StaticBody2D" parent="." unique_id=102342695]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground5" unique_id=1083429905]
+position = Vector2(2846, 564)
+shape = SubResource("RectangleShape2D_m1504")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground5/CollisionShape2D" unique_id=1552356040]
+z_index = -1
+position = Vector2(-61, -35.000004)
+scale = Vector2(0.58181846, 0.46222234)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground6" type="StaticBody2D" parent="." unique_id=1279061885]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground6" unique_id=436398844]
+position = Vector2(1253, 409)
+shape = SubResource("RectangleShape2D_m1504")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground6/CollisionShape2D" unique_id=371332088]
+z_index = -1
+position = Vector2(-34.999985, -10.999985)
+scale = Vector2(0.32866862, 0.32866862)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="Ground18" type="StaticBody2D" parent="." unique_id=1477791156]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground18" unique_id=413187533]
+position = Vector2(1391, 352)
+shape = SubResource("RectangleShape2D_c7dyn")
+
+[node name="TerrainArt" type="Sprite2D" parent="Ground18/CollisionShape2D" unique_id=699453923]
+z_index = -1
+position = Vector2(-39.999985, -6.9999847)
+scale = Vector2(0.32866862, 0.32866862)
+texture = SubResource("Atlas_clean_small")
+centered = false
+
+[node name="TerrainArt2" type="Sprite2D" parent="Ground18/CollisionShape2D" unique_id=963034738]
+z_index = -1
+position = Vector2(-1044, -83.999985)
+scale = Vector2(0.5454545, 0.32866862)
+texture = SubResource("AtlasTexture_jw1n3")
+centered = false
+
+[node name="TerrainArt3" type="Sprite2D" parent="Ground18/CollisionShape2D" unique_id=1563864212]
+z_index = -1
+position = Vector2(-910.9999, -125)
+scale = Vector2(0.46818173, 0.311111)
+texture = SubResource("AtlasTexture_xdh4e")
+centered = false
+
+[node name="TerrainArt4" type="Sprite2D" parent="Ground18/CollisionShape2D" unique_id=546712350]
+z_index = -1
+position = Vector2(-697.99994, -101)
+scale = Vector2(0.46818173, 0.56444436)
+texture = SubResource("AtlasTexture_xdh4e")
+centered = false
+
+[node name="TerrainArt5" type="Sprite2D" parent="Ground18/CollisionShape2D" unique_id=88701406]
+z_index = -1
+position = Vector2(-417.00003, -110)
+scale = Vector2(0.39090884, 0.34666663)
+texture = SubResource("AtlasTexture_c7dyn")
+centered = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground18" unique_id=2059957243]
+position = Vector2(1391, 352)
+shape = SubResource("RectangleShape2D_xdh4e")
+
+[node name="TerrainArt3" type="Sprite2D" parent="Ground18/CollisionShape2D2" unique_id=373339631]
+z_index = -1
+position = Vector2(-584.9999, -260)
+scale = Vector2(0.46818173, 0.311111)
+texture = SubResource("AtlasTexture_xdh4e")
+centered = false
+
+[node name="TerrainArt4" type="Sprite2D" parent="Ground18/CollisionShape2D2" unique_id=471732221]
+z_index = -1
+position = Vector2(-697.99994, -101)
+scale = Vector2(0.46818173, 0.56444436)
+texture = SubResource("AtlasTexture_xdh4e")
+centered = false
+
+[node name="TerrainArt5" type="Sprite2D" parent="Ground18/CollisionShape2D2" unique_id=98196725]
+z_index = -1
+position = Vector2(-417.00003, -110)
+scale = Vector2(0.39090884, 0.34666663)
+texture = SubResource("AtlasTexture_c7dyn")
+centered = false
+
+[node name="Ground7" type="StaticBody2D" parent="." unique_id=1816016929]
+
+[node name="Player" parent="." unique_id=1149708396 instance=ExtResource("1_2262g")]
+position = Vector2(234, 83)
+star_jump_velocity = -650.0
+
+[node name="DarkFlower" type="Area2D" parent="." unique_id=244492989]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DarkFlower" unique_id=2093907923]
+position = Vector2(1019, 547)
+shape = SubResource("RectangleShape2D_tks0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="DarkFlower/CollisionShape2D" unique_id=1758436487]
+position = Vector2(7.0000095, -16.000023)
+scale = Vector2(0.3948717, 0.35467964)
+texture = SubResource("Atlas_spikes_compact")
+
+[node name="DarkFlower2" type="Area2D" parent="." unique_id=1806811448]
+position = Vector2(1667, 292)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DarkFlower2" unique_id=152555131]
+position = Vector2(-124, 196)
+shape = SubResource("RectangleShape2D_tks0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="DarkFlower2/CollisionShape2D" unique_id=873585848]
+position = Vector2(17.000053, -4.000005)
+scale = Vector2(0.5743593, 0.43596056)
+texture = SubResource("Atlas_spikes_compact")
+
+[node name="DarkFlower3" type="Area2D" parent="." unique_id=984329845]
+position = Vector2(2679, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DarkFlower3" unique_id=404491971]
+position = Vector2(-73, 211)
+shape = SubResource("RectangleShape2D_tks0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="DarkFlower3/CollisionShape2D" unique_id=843513149]
+position = Vector2(-7.999999, -11.999999)
+scale = Vector2(0.32820514, 0.27586207)
+texture = SubResource("Atlas_spikes_compact")
+
+[node name="DarkFlower4" type="Area2D" parent="." unique_id=751790089]
+position = Vector2(2275, -22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DarkFlower4" unique_id=19768015]
+position = Vector2(-71, 188.5)
+shape = SubResource("RectangleShape2D_tks0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="DarkFlower4/CollisionShape2D" unique_id=347700781]
+position = Vector2(3.9999998, -3.4999998)
+scale = Vector2(0.32820514, 0.27586207)
+texture = SubResource("Atlas_spikes_compact")
+
+[node name="Pantano" type="Area2D" parent="." unique_id=817758533]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pantano" unique_id=142525610]
+position = Vector2(2322, 905)
+shape = SubResource("RectangleShape2D_ppyfq")
+
+[node name="TerrainArt" type="Sprite2D" parent="Pantano/CollisionShape2D" unique_id=1570412032]
+z_index = -1
+position = Vector2(-118, -54.000015)
+scale = Vector2(0.3375888, 0.3319838)
+texture = SubResource("Atlas_swamp_wide")
+centered = false
+
+[node name="Pantano3" type="Area2D" parent="." unique_id=20506548]
+
+[node name="Pantano2" type="Area2D" parent="." unique_id=1760450562]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pantano2" unique_id=184490911]
+position = Vector2(3003, 870)
+shape = SubResource("RectangleShape2D_ppyfq")
+
+[node name="TerrainArt" type="Sprite2D" parent="Pantano2/CollisionShape2D" unique_id=1503180217]
+z_index = -1
+position = Vector2(-142, -82.999954)
+scale = Vector2(0.5022523, 0.5022523)
+texture = SubResource("Atlas_swamp_medium")
+centered = false
+
+[node name="StarFlower" type="Area2D" parent="." unique_id=252312474]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StarFlower" unique_id=1740000636]
+position = Vector2(1794, 558)
+shape = SubResource("RectangleShape2D_hstlm")
+
+[node name="Sprite2D" type="Sprite2D" parent="StarFlower/CollisionShape2D" unique_id=1587383799]
+position = Vector2(6.0800943, -2.7481635)
+scale = Vector2(0.062378053, 0.06296598)
+texture = ExtResource("6_starflower")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1624710644]
+
+[node name="BoostTimer" type="Label" parent="UI" unique_id=427991949]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 164.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBox_timer_card")
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="UI/BoostTimer" unique_id=82649879]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 228.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.86, 0.62, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "✦  STAR FLOWER  ✦"
+horizontal_alignment = 1
+
+[node name="Unit" type="Label" parent="UI/BoostTimer" unique_id=1509112476]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 102.0
+offset_right = 228.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.86, 0.71, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "SEGUNDOS"
+horizontal_alignment = 1
+
+[node name="TimeBar" type="ProgressBar" parent="UI/BoostTimer" unique_id=1487715423]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 224.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_timer_track")
+theme_override_styles/fill = SubResource("StyleBox_timer_fill")
+max_value = 15.0
+step = 0.0
+value = 15.0
+show_percentage = false
+
+[node name="LaunchMushroom" type="Area2D" parent="." unique_id=109786029]
+position = Vector2(2630, -158)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchMushroom" unique_id=1073924874]
+position = Vector2(-764.00006, 294)
+shape = SubResource("RectangleShape2D_3pl23")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=475710304]
+
+[node name="FinalApproach" type="StaticBody2D" parent="." unique_id=1462842860]
+position = Vector2(795, -341)
+
+[node name="LeftGround" type="CollisionShape2D" parent="FinalApproach" unique_id=548965425]
+position = Vector2(116, 20)
+shape = SubResource("RectangleShape2D_approach_left")
+
+[node name="TerrainArt" type="Sprite2D" parent="FinalApproach/LeftGround" unique_id=88318043]
+z_index = -1
+position = Vector2(-122.5, -157.43903)
+scale = Vector2(0.597561, 0.597561)
+texture = SubResource("Atlas_terrain_medium")
+centered = false
+
+[node name="FinalJumpView" type="Area2D" parent="FinalApproach/LeftGround" unique_id=1639265092]
+position = Vector2(0, -75)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalApproach/LeftGround/FinalJumpView" unique_id=268810778]
+shape = SubResource("Rectangle_final_view")
+
+[node name="RightGround" type="CollisionShape2D" parent="FinalApproach" unique_id=1264157396]
+position = Vector2(482.5, 20)
+shape = SubResource("RectangleShape2D_approach_right")
+
+[node name="TerrainArt" type="Sprite2D" parent="FinalApproach/RightGround" unique_id=1089360638]
+z_index = -1
+position = Vector2(-157.5, -196.70732)
+scale = Vector2(0.76829267, 0.76829267)
+texture = SubResource("Atlas_terrain_medium")
+centered = false
+
+[node name="DarkFlower" type="Area2D" parent="FinalApproach" unique_id=1347894959]
+position = Vector2(510, -13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalApproach/DarkFlower" unique_id=1893104633]
+position = Vector2(-23, -3)
+shape = SubResource("RectangleShape2D_final_darkflower")
+
+[node name="Sprite2D" type="Sprite2D" parent="FinalApproach/DarkFlower/CollisionShape2D" unique_id=1217710898]
+position = Vector2(-1, -6.0000005)
+scale = Vector2(0.1904762, 0.19771864)
+texture = SubResource("Atlas_spikes_wide")
+
+[node name="PoisonWater" type="Area2D" parent="FinalApproach" unique_id=318938610]
+position = Vector2(285, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalApproach/PoisonWater" unique_id=1427412068]
+position = Vector2(-3, -6)
+shape = SubResource("RectangleShape2D_final_poison")
+
+[node name="TerrainArt" type="Sprite2D" parent="FinalApproach/PoisonWater/CollisionShape2D" unique_id=1384624597]
+z_index = -1
+position = Vector2(-36.000004, -63.00002)
+scale = Vector2(0.34634143, 0.3902439)
+texture = SubResource("Atlas_swamp_small")
+centered = false
+
+[node name="FinalPlatform" type="StaticBody2D" parent="." unique_id=1428311271]
+position = Vector2(395, -336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalPlatform" unique_id=49124329]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_final")
+
+[node name="TerrainArt" type="Sprite2D" parent="FinalPlatform/CollisionShape2D" unique_id=2056687692]
+z_index = -1
+position = Vector2(-172.00002, -79)
+scale = Vector2(1.2413794, 1.1724138)
+texture = SubResource("Atlas_clean_medium")
+centered = false
+
+[node name="Ledge" type="Marker2D" parent="FinalPlatform" unique_id=1769159966 groups=["climbable_ledge"]]
+position = Vector2(170, -40)
+metadata/grab_direction = -1.0
+
+[node name="LedgeMark" type="Polygon2D" parent="FinalPlatform" unique_id=1530269811]
+color = Color(1, 0.8, 0.3, 0.9)
+polygon = PackedVector2Array(170, -40, 144, -40, 144, -36, 166, -36, 166, -20, 170, -20)
+
+[node name="FinalFall" type="Area2D" parent="." unique_id=1815648600]
+position = Vector2(680, -180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalFall" unique_id=1983362898]
+shape = SubResource("RectangleShape2D_final_fall")
+
+[node name="Finish" type="Area2D" parent="." unique_id=1061643579]
+position = Vector2(397, -386)
+script = ExtResource("15_floating_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish" unique_id=1960569320]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_finish")
+
+[node name="Gloves" type="Sprite2D" parent="Finish" unique_id=2042869406]
+position = Vector2(0, 18)
+scale = Vector2(0.046846848, 0.046846848)
+texture = SubResource("Atlas_finish_gloves")
+
+[node name="CompletionScreen" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Artwork" type="TextureRect" parent="UI/CompletionScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_completed")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_level_music")
+volume_db = -10.0
+
+[connection signal="body_entered" from="BoostGoal/GoalTrigger" to="." method="_on_goal_trigger_body_entered"]
+[connection signal="body_entered" from="DarkFlower" to="." method="_on_darkflower_body_entered"]
+[connection signal="body_entered" from="DarkFlower2" to="." method="_on_darkflower_body_entered"]
+[connection signal="body_entered" from="DarkFlower3" to="." method="_on_darkflower_body_entered"]
+[connection signal="body_entered" from="DarkFlower4" to="." method="_on_darkflower_body_entered"]
+[connection signal="body_entered" from="Pantano" to="." method="_on_pantano_body_entered"]
+[connection signal="body_entered" from="Pantano3" to="." method="_on_pantano_body_entered"]
+[connection signal="body_entered" from="Pantano2" to="." method="_on_pantano_body_entered"]
+[connection signal="body_entered" from="StarFlower" to="." method="_on_star_flower_body_entered"]
+[connection signal="body_entered" from="LaunchMushroom" to="." method="_on_launch_mushroom_body_entered"]
+[connection signal="body_entered" from="FinalApproach/LeftGround/FinalJumpView" to="." method="_on_final_jump_view_body_entered"]
+[connection signal="body_entered" from="FinalApproach/DarkFlower" to="." method="_on_darkflower_body_entered"]
+[connection signal="body_entered" from="FinalApproach/PoisonWater" to="." method="_on_pantano_body_entered"]
+[connection signal="body_entered" from="FinalFall" to="." method="_on_final_fall_body_entered"]
+[connection signal="body_entered" from="Finish" to="." method="_on_finish_body_entered"]
