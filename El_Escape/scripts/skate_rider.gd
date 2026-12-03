@@ -10,7 +10,8 @@ const RIDING := preload("res://assets/zeta/skateboard/riding.png")
 const OLLIE := preload("res://assets/zeta/skateboard/ollie.png")
 const LANDING := preload("res://assets/zeta/skateboard/landing.png")
 
-const MAX_SPEED := 540.0
+const BASE_SPEED := 540.0
+const SPORE_BOOST := 7.0
 const PUSH := 850.0
 const BRAKE := 1400.0
 const GRAVITY := 1420.0
@@ -21,6 +22,7 @@ const SPIN_DURATION := 0.29
 @onready var camera: Camera2D = $Camera2D
 
 var roll_speed := 0.0
+var speed_bonus := 0.0
 var jump_buffer := 0.0
 var coyote_time := 0.0
 var ignore_floor := false
@@ -44,13 +46,14 @@ func _physics_process(delta: float) -> void:
 	ignore_floor = false
 	var direction := Input.get_axis("move_left", "move_right")
 	var grade := get_floor_normal().x if grounded else 0.0
+	var top_speed := BASE_SPEED + speed_bonus
 	if direction != 0.0:
 		var acceleration := BRAKE if roll_speed * direction < 0.0 else PUSH
-		roll_speed = move_toward(roll_speed, direction * MAX_SPEED,
+		roll_speed = move_toward(roll_speed, direction * top_speed,
 			acceleration * delta * (1.0 if grounded else 0.55))
 	elif grounded:
 		roll_speed = move_toward(roll_speed, 0.0, 190.0 * delta)
-	roll_speed = clampf(roll_speed + grade * 350.0 * delta, -MAX_SPEED, MAX_SPEED)
+	roll_speed = clampf(roll_speed + grade * 350.0 * delta, -top_speed, top_speed)
 	if absf(roll_speed) > 35.0:
 		facing = signf(roll_speed)
 
@@ -91,19 +94,32 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta)
 
 
+# EN: Each spore raises the speed limit and gives a small forward kick.
+# ES: Cada espora aumenta el límite de velocidad y da un impulso hacia delante.
+func collect_spore() -> void:
+	speed_bonus += SPORE_BOOST
+	if absf(roll_speed) > 25.0:
+		roll_speed += signf(roll_speed) * SPORE_BOOST
+
+
 # EN: Follow the relay rails while the finale supplies movement instead of player input.
 # ES: Sigue los rieles mientras el final controla el movimiento en lugar del jugador.
-func follow_finale(point: Vector2, motion: Vector2, on_deck: bool, delta: float) -> void:
+func follow_finale(point: Vector2, motion: Vector2, on_deck: bool, delta: float,
+		loop_focus := Vector2.INF) -> void:
 	position = point
 	velocity = motion
 	roll_speed = motion.x
 	facing = 1.0
 	spinning = false
 	landing_time = 0.0
-	var lean := clampf(motion.angle(), -0.74, 0.74)
+	var lean := motion.angle() if on_deck else clampf(motion.angle(), -0.74, 0.74)
 	_update_pose(delta, not on_deck, lean)
-	_update_camera(delta)
-	camera.zoom = camera.zoom.lerp(Vector2(0.99, 0.99), 1.0 - exp(-2.6 * delta))
+	if loop_focus == Vector2.INF:
+		_update_camera(delta)
+	else:
+		camera.offset = camera.offset.lerp(loop_focus - camera.get_screen_center_position() + camera.offset,
+			1.0 - exp(-7.0 * delta))
+	camera.zoom = camera.zoom.lerp(Vector2(0.92, 0.92), 1.0 - exp(-2.6 * delta))
 
 
 # EN: Show the next landing while looking ahead along the road.
@@ -123,7 +139,7 @@ func _check_mushroom() -> void:
 		var surface := contact.get_collider()
 		if contact.get_normal().y < -0.7 and surface.has_meta("launch_speed"):
 			velocity.y = -float(surface.get_meta("launch_speed"))
-			roll_speed = MAX_SPEED * facing
+			roll_speed = (BASE_SPEED + speed_bonus) * facing
 			jump_buffer = 0.0
 			coyote_time = 0.0
 			ignore_floor = true
@@ -142,3 +158,19 @@ func _update_pose(delta: float, airborne: bool, lean: float) -> void:
 	var spin_width := cos(spin_time / SPIN_DURATION * TAU) if spinning else 1.0
 	$Visuals.scale.x = signf(spin_width) * maxf(0.14, absf(spin_width)) * facing
 	$Visuals.rotation = lerp_angle($Visuals.rotation, lean, 1.0 - exp(-13.0 * delta))
+	queue_redraw()
+
+
+# EN: The wind streaks grow with speed and follow the rider through the loop.
+# ES: Las estelas crecen con la velocidad y siguen al patinador por el bucle.
+func _draw() -> void:
+	var intensity := smoothstep(550.0, 1050.0, velocity.length())
+	if intensity <= 0.0:
+		return
+	var trail := -velocity.normalized()
+	var side := trail.orthogonal()
+	var center := Vector2(0, -34)
+	for index in 5:
+		var start := center + trail * (33.0 + index * 8.0) + side * (index - 2) * 12.0
+		var length := (48.0 + index * 9.0) * intensity
+		draw_line(start, start + trail * length, Color(0.68, 1.0, 0.91, intensity * 0.52), 2.0, true)
