@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/terrain/launch_mushroom.png" id="8"]
 [ext_resource type="Shader" path="res://shaders/meditation_lights.gdshader" id="9"]
 
+[ext_resource type="Script" path="res://scripts/skateboard_art.gd" id="10"]
+
 [sub_resource type="ShaderMaterial" id="SanctuaryLights"]
 shader = ExtResource("9")
 
@@ -42,7 +44,7 @@ size = Vector2(185, 14)
 size = Vector2(72, 50)
 
 [sub_resource type="RectangleShape2D" id="ShipTrigger"]
-size = Vector2(148, 48)
+size = Vector2(106, 48)
 
 [node name="MushroomAscent" type="Node2D"]
 script = ExtResource("1")
@@ -265,6 +267,10 @@ color = Color(1, 0.69, 0.27, 1)
 polygon = PackedVector2Array(-93, 0, 93, 0, 83, 9, -82, 9)
 color = Color(0.61, 0.66, 0.75, 1)
 
+[node name="Skateboard" type="Node2D" parent="Ship"]
+position = Vector2(0, -13)
+script = ExtResource("10")
+
 [node name="Player" parent="." instance=ExtResource("2")]
 position = Vector2(430, 580)
 fall_limit = 960.0
@@ -288,6 +294,15 @@ offset_top = -50.0
 theme_override_colors/font_color = Color(1, 0.77, 0.50, 1)
 theme_override_font_sizes/font_size = 66
 text = "LEVEL 2 COMPLETE"
+horizontal_alignment = 1
+
+[node name="Continue" type="Label" parent="UI/Complete"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 36.0
+theme_override_font_sizes/font_size = 22
+text = "Skateboard found   /   Press any key or click to ride"
 horizontal_alignment = 1
 
 [connection signal="body_entered" from="StarFlower" to="." method="_on_star_flower_body_entered"]

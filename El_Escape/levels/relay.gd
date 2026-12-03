@@ -2,6 +2,8 @@
 # ES: Controla el prototipo del nivel 2. Cada hongo define su fuerza de rebote con el metadato launch_speed.
 extends Node2D
 
+const NEXT_LEVEL := "res://levels/skate_trail.tscn"
+
 @onready var climb_height: float = $Player.spawn_position.y
 var complete := false
 
@@ -44,8 +46,8 @@ func _on_star_flower_body_entered(body: Node2D) -> void:
 		$StarFlower.set_deferred("monitoring", false)
 
 
-# EN: Entering the ship trigger completes the climb and stops player movement.
-# ES: Entrar en la zona de la nave completa la subida y detiene al jugador.
+# EN: Pick up the skateboard on the ship and unlock the descent.
+# ES: Recoge la patineta en la nave y desbloquea el descenso.
 func _on_ship_body_entered(body: Node2D) -> void:
 	if body != $Player or complete:
 		return
@@ -53,11 +55,16 @@ func _on_ship_body_entered(body: Node2D) -> void:
 	$Player.velocity = Vector2.ZERO
 	$Player.set_physics_process(false)
 	$Ship/BoardingLight.color = Color("#78e6af")
+	$Ship/Skateboard.hide()
 	$UI/Complete.show()
 
 
-# EN: R restarts the climb from the first mushroom.
-# ES: R reinicia la subida desde el primer hongo.
+# EN: A fresh keypress or click continues after the pickup. Before that, R restarts the climb.
+# ES: Una nueva pulsación o un clic continúa tras recoger la tabla. Antes, R reinicia la subida.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
+	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if complete and (key_pressed or clicked):
+		get_tree().change_scene_to_file(NEXT_LEVEL)
+	elif not complete and event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
