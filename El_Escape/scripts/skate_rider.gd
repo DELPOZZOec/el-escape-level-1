@@ -38,8 +38,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# EN: Ignore stale floor data after a respawn or an automatic mushroom launch.
-	# ES: Ignora el contacto anterior tras reaparecer o al ser lanzado por un hongo.
+	# EN: Ignore stale floor data after an automatic mushroom launch.
+	# ES: Ignora el contacto anterior al ser lanzado por un hongo.
 	var grounded := is_on_floor() and not ignore_floor
 	ignore_floor = false
 	var direction := Input.get_axis("move_left", "move_right")
@@ -142,23 +142,3 @@ func _update_pose(delta: float, airborne: bool, lean: float) -> void:
 	var spin_width := cos(spin_time / SPIN_DURATION * TAU) if spinning else 1.0
 	$Visuals.scale.x = signf(spin_width) * maxf(0.14, absf(spin_width)) * facing
 	$Visuals.rotation = lerp_angle($Visuals.rotation, lean, 1.0 - exp(-13.0 * delta))
-
-
-# EN: Restore a stable pose and reset the camera when returning to a checkpoint.
-# ES: Restaura la pose y la cámara al volver a un punto de control.
-func reset_at(point: Vector2) -> void:
-	global_position = point
-	velocity = Vector2.ZERO
-	roll_speed = 0.0
-	jump_buffer = 0.0
-	coyote_time = 0.0
-	airtime = 0.0
-	landing_time = 0.0
-	spin_time = 0.0
-	spinning = false
-	ignore_floor = true
-	facing = 1.0
-	$Visuals.rotation = 0.0
-	$Visuals.scale.x = 1.0
-	camera.offset = Vector2(115, -75)
-	camera.reset_smoothing()
