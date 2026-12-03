@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/zeta/skateboard/riding.png" id="6"]
 [ext_resource type="AudioStream" path="res://audio/zeta-game-music.wav" id="7"]
 
+[ext_resource type="Script" path="res://levels/skate_finale.gd" id="8"]
+
 [sub_resource type="CapsuleShape2D" id="RiderShape"]
 radius = 14.0
 height = 56.0
@@ -41,6 +43,9 @@ visible_height_ratio = 0.88
 [node name="Landscape" type="Sprite2D" parent="WorldBackground"]
 centered = false
 texture = ExtResource("3")
+
+[node name="Finale" type="Node2D" parent="."]
+script = ExtResource("8")
 
 [node name="Effects" type="Node2D" parent="."]
 script = ExtResource("5")

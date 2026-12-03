@@ -17,11 +17,11 @@ const TRAIL := [
 		Vector2(4500, 489), Vector2(4600, 449), Vector2(4900, 449), Vector2(5050, 395)],
 	[Vector2(5245, 430), Vector2(5360, 430), Vector2(5480, 465), Vector2(5610, 523),
 		Vector2(5710, 532), Vector2(5820, 503), Vector2(5940, 419), Vector2(6095, 371),
-		Vector2(6210, 390), Vector2(6540, 390)]
+		Vector2(6210, 390), Vector2(6460, 390)]
 ]
 const UPPER_LEFT := Vector2(1140, 421)
 const UPPER_RIGHT := Vector2(1370, 421)
-const CHECKPOINTS := [Vector2(1560, 550), Vector2(2630, 530), Vector2(4730, 449)]
+const CHECKPOINTS := [Vector2(1560, 550), Vector2(2630, 530), Vector2(4730, 449), Vector2(6200, 388)]
 const SPORES := [
 	Vector2(820, 484), Vector2(1015, 401), Vector2(1260, 376), Vector2(1345, 377),
 	Vector2(1600, 507), Vector2(2240, 280), Vector2(2315, 265), Vector2(2420, 310),
@@ -29,7 +29,7 @@ const SPORES := [
 	Vector2(4180, 355), Vector2(4760, 409), Vector2(5105, 310), Vector2(5200, 311),
 	Vector2(5335, 357), Vector2(5700, 485), Vector2(6080, 329)
 ]
-const FINISH := Vector2(6320, 390)
+const Finale := preload("res://levels/skate_finale.gd")
 const INK := Color("#251a31")
 const STONE_COLORS := [Color("#66616b"), Color("#696075"), Color("#77645f"), Color("#5e626e"), Color("#68657d")]
 const MUSHROOM := preload("res://assets/terrain/launch_mushroom.png")
@@ -54,6 +54,7 @@ var message_time := 0.0
 
 @onready var rider: CharacterBody2D = $Rider
 @onready var effects: Node2D = $Effects
+@onready var finale: Finale = $Finale
 
 
 func _ready() -> void:
@@ -82,6 +83,7 @@ func _ready() -> void:
 	rider.landed.connect(_on_rider_landed)
 	rider.launched.connect(_on_rider_launched)
 	rider.spin_landed.connect(_on_spin_landed)
+	finale.pulse.connect(effects.burst)
 	# EN: Loop a local copy so the earlier level's music settings remain independent.
 	# ES: Repite una copia local para conservar los ajustes de música del nivel anterior.
 	var music: AudioStreamWAV = $LevelMusic.stream.duplicate()
@@ -119,6 +121,19 @@ func _physics_process(delta: float) -> void:
 	message_time = maxf(0.0, message_time - delta)
 	$UI/Notice.modulate.a = clampf(message_time * 2.0, 0.0, 1.0)
 
+	# EN: The guided finale takes over once the rider reaches the mouth of the pipe.
+	# ES: El tramo guiado toma el control al llegar a la entrada del tubo.
+	if finale.stage != Finale.Stage.WAITING:
+		if finale.advance(rider, delta):
+			_finish_ride()
+		return
+	if finale.can_board(rider.position):
+		finale.board(rider.position)
+		rider.set_physics_process(false)
+		$UI/Controls.hide()
+		_show_notice("Pipe boost")
+		return
+
 	for pit in SWAMP_PITS:
 		if rider.position.y >= SWAMP_TOP and rider.position.x >= pit.x and rider.position.x <= pit.y:
 			_respawn()
@@ -139,8 +154,6 @@ func _physics_process(delta: float) -> void:
 			effects.burst(checkpoint + Vector2(0, -82), Color("#8ef5ce"), 36.0)
 			_show_notice("Checkpoint")
 			queue_redraw()
-	if rider.position.x >= FINISH.x:
-		_finish_ride()
 
 
 # EN: Collect around the rider's body and preserve progress across falls.
@@ -186,7 +199,7 @@ func _format_time() -> String:
 
 func _update_hud() -> void:
 	var progress: ProgressBar = $UI/Info/Progress
-	progress.value = clampf(inverse_lerp(130.0, FINISH.x, rider.position.x), 0.0, 1.0)
+	progress.value = clampf(inverse_lerp(130.0, Finale.FINISH.x, rider.position.x), 0.0, 1.0)
 	$UI/Info/Stats.text = "%s    /    %02d/%02d spores    /    Spins %d" % [
 		_format_time(), effects.collected.size(), SPORES.size(), spins
 	]
@@ -246,15 +259,6 @@ func _draw() -> void:
 		draw_arc(center, 13.0, PI * 1.18, PI * 1.82, 8, glow, 3.0, true)
 	for index in range(CHECKPOINTS.size()):
 		draw_lantern(CHECKPOINTS[index], Color("#8ef5ce") if index <= checkpoint_index else Color("#d7a779"))
-	# EN: The relay gate silhouettes the finish even while the camera approaches at full speed.
-	# ES: El arco de la estación señala la meta incluso a toda velocidad.
-	var gate := PackedVector2Array([FINISH + Vector2(-42, 0), FINISH + Vector2(-42, -105),
-		FINISH + Vector2(-24, -123), FINISH + Vector2(24, -123),
-		FINISH + Vector2(42, -105), FINISH + Vector2(42, 0)])
-	draw_polyline(gate, INK, 10.0, true)
-	draw_polyline(gate, Color("#79bba9"), 3.0, true)
-	draw_lantern(FINISH + Vector2(-42, 0), Color("#8ef5ce"))
-	draw_lantern(FINISH + Vector2(42, 0), Color("#8ef5ce"))
 
 
 # EN: Stone facets share the road's rideable top but have staggered cracks and undersides.
