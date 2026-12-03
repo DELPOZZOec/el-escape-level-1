@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" path="res://levels/relay.gd" id="1"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="2"]
-[ext_resource type="Script" path="res://scripts/world_background.gd" id="4"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/relay_forest.png" id="5"]
+[ext_resource type="Script" path="res://scripts/meditation_background.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/meditation_sky_extended.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/pickups/starflower.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/terrain/launch_mushroom.png" id="8"]
+[ext_resource type="Shader" path="res://shaders/meditation_lights.gdshader" id="9"]
+
+[sub_resource type="ShaderMaterial" id="SanctuaryLights"]
+shader = ExtResource("9")
 
 [sub_resource type="RectangleShape2D" id="StartCap"]
 size = Vector2(270, 14)
@@ -46,9 +50,10 @@ script = ExtResource("1")
 [node name="WorldBackground" type="CanvasLayer" parent="."]
 layer = -10
 script = ExtResource("4")
-visible_height_ratio = 0.88
+
 
 [node name="Landscape" type="Sprite2D" parent="WorldBackground"]
+material = SubResource("SanctuaryLights")
 centered = false
 texture = ExtResource("5")
 
@@ -62,6 +67,7 @@ shape = SubResource("StartCap")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="StartCap"]
+visible = false
 z_index = -1
 position = Vector2(-277.941176470588, -60.8823529411764)
 scale = Vector2(0.529411764705882, 0.529411764705882)
@@ -81,6 +87,7 @@ shape = SubResource("AmberCap")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="AmberCap"]
+visible = false
 z_index = -1
 position = Vector2(-133.823529411765, -29.3137254901961)
 scale = Vector2(0.254901960784314, 0.254901960784314)
@@ -100,6 +107,7 @@ shape = SubResource("VioletCap")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="VioletCap"]
+visible = false
 z_index = -1
 position = Vector2(-138.970588235294, -30.4411764705882)
 scale = Vector2(0.264705882352941, 0.264705882352941)
@@ -119,6 +127,7 @@ shape = SubResource("AmberShelf")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="AmberShelf"]
+visible = false
 z_index = -1
 position = Vector2(-159.558823529412, -34.9509803921569)
 scale = Vector2(0.303921568627451, 0.303921568627451)
@@ -138,6 +147,7 @@ shape = SubResource("StarCap")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="StarCap"]
+visible = false
 z_index = -1
 position = Vector2(-149.264705882353, -32.6960784313725)
 scale = Vector2(0.284313725490196, 0.284313725490196)
@@ -157,6 +167,7 @@ shape = SubResource("VioletSpire")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="VioletSpire"]
+visible = false
 z_index = -1
 position = Vector2(-159.558823529412, -34.9509803921569)
 scale = Vector2(0.303921568627451, 0.303921568627451)
@@ -176,6 +187,7 @@ shape = SubResource("RedCap")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="RedCap"]
+visible = false
 z_index = -1
 position = Vector2(-138.970588235294, -30.4411764705882)
 scale = Vector2(0.264705882352941, 0.264705882352941)
@@ -195,6 +207,7 @@ shape = SubResource("AmberSpire")
 one_way_collision = true
 
 [node name="Mushroom" type="Sprite2D" parent="AmberSpire"]
+visible = false
 z_index = -1
 position = Vector2(-149.264705882353, -32.6960784313725)
 scale = Vector2(0.284313725490196, 0.284313725490196)
