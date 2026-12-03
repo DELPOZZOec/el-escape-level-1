@@ -83,11 +83,35 @@ func _physics_process(delta: float) -> void:
 		spin_time = 0.0
 		_check_mushroom()
 
-	_update_pose(delta)
-	# EN: Show the next landing while looking ahead along the road.
-	# ES: Muestra el siguiente aterrizaje y mira hacia delante por el camino.
+	var airborne := not is_on_floor() or ignore_floor
+	var lean := get_floor_angle() * signf(get_floor_normal().x)
+	if airborne:
+		lean = clampf(velocity.y * 0.00058, -0.27, 0.30)
+	_update_pose(delta, airborne, lean)
+	_update_camera(delta)
+
+
+# EN: Follow the relay rails while the finale supplies movement instead of player input.
+# ES: Sigue los rieles mientras el final controla el movimiento en lugar del jugador.
+func follow_finale(point: Vector2, motion: Vector2, on_deck: bool, delta: float) -> void:
+	position = point
+	velocity = motion
+	roll_speed = motion.x
+	facing = 1.0
+	spinning = false
+	landing_time = 0.0
+	var lean := clampf(motion.angle(), -0.74, 0.74)
+	_update_pose(delta, not on_deck, lean)
+	_update_camera(delta)
+	camera.zoom = camera.zoom.lerp(Vector2(0.99, 0.99), 1.0 - exp(-2.6 * delta))
+
+
+# EN: Show the next landing while looking ahead along the road.
+# ES: Muestra el siguiente aterrizaje y mira hacia delante por el camino.
+func _update_camera(delta: float) -> void:
 	var ease_camera := 1.0 - exp(-4.0 * delta)
-	camera.offset.x = lerpf(camera.offset.x, 115.0 + roll_speed * 0.27, ease_camera)
+	var look_ahead := clampf(roll_speed, -500.0, 720.0)
+	camera.offset.x = lerpf(camera.offset.x, 115.0 + look_ahead * 0.27, ease_camera)
 	camera.offset.y = lerpf(camera.offset.y, -75.0 + clampf(velocity.y * 0.12, -65.0, 70.0), ease_camera)
 
 
@@ -109,8 +133,7 @@ func _check_mushroom() -> void:
 
 # EN: Anchor all three poses at the wheels and foreshorten the aerial spin.
 # ES: Ancla las tres poses en las ruedas y estrecha la silueta durante el giro.
-func _update_pose(delta: float) -> void:
-	var airborne := not is_on_floor() or ignore_floor
+func _update_pose(delta: float, airborne: bool, lean: float) -> void:
 	var target := OLLIE if airborne else (LANDING if landing_time > 0.0 else RIDING)
 	if pose.texture != target:
 		pose.texture = target
@@ -118,9 +141,6 @@ func _update_pose(delta: float) -> void:
 		pose.position = Vector2(0, -41.0)
 	var spin_width := cos(spin_time / SPIN_DURATION * TAU) if spinning else 1.0
 	$Visuals.scale.x = signf(spin_width) * maxf(0.14, absf(spin_width)) * facing
-	var lean := get_floor_angle() * signf(get_floor_normal().x)
-	if airborne:
-		lean = clampf(velocity.y * 0.00058, -0.27, 0.30)
 	$Visuals.rotation = lerp_angle($Visuals.rotation, lean, 1.0 - exp(-13.0 * delta))
 
 
