@@ -228,7 +228,9 @@ shape = SubResource("SafeFloor")
 
 [node name="GroundArt" type="Sprite2D" parent="SafeGround"]
 texture = ExtResource("12")
-position = Vector2(0, 80)
+position = Vector2(-750, -272)
+centered = false
+scale = Vector2(0.6944, 0.6944)
 
 [node name="StartCap" type="AnimatableBody2D" parent="."]
 position = Vector2(650, 700)
@@ -994,8 +996,9 @@ one_way_collision = true
 
 [node name="GrassIsland" type="Sprite2D" parent="RewardPlatform"]
 texture = ExtResource("12")
-position = Vector2(0, 24)
-scale = Vector2(0.18, 0.18)
+position = Vector2(-102, -30.4)
+centered = false
+scale = Vector2(0.095, 0.095)
 
 [node name="Skateboard" type="Area2D" parent="."]
 position = Vector2(610, -10500)

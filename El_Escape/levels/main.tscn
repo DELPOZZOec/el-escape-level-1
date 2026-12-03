@@ -808,6 +808,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Artwork" type="TextureRect" parent="UI/CompletionScreen"]
@@ -821,6 +822,27 @@ mouse_filter = 2
 texture = ExtResource("16_completed")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="ContinuePrompt" type="ColorRect" parent="UI/CompletionScreen"]
+layout_mode = 1
+anchor_left = 0.32
+anchor_top = 0.815
+anchor_right = 0.68
+anchor_bottom = 0.872
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="UI/CompletionScreen/ContinuePrompt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.39, 0.37, 1)
+theme_override_font_sizes/font_size = 18
+text = "Press any key or click to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LevelMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("17_level_music")

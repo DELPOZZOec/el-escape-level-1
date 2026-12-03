@@ -6,6 +6,9 @@ var notice: AcceptDialog
 var selected := 0
 var menu_buttons: Array[Button] = []
 var cursor: Polygon2D
+var translation: Label
+var translation_fade: Tween
+const TRANSLATIONS := ["Load Game", "New Game", "Multiplayer", "Settings"]
 
 func _ready() -> void:
 	var background := ColorRect.new()
@@ -27,10 +30,17 @@ func _ready() -> void:
 	cursor.color = Color.WHITE
 	cursor.polygon = PackedVector2Array([Vector2(0, -8), Vector2(2, -6), Vector2(9, 0), Vector2(1, 8)])
 	art.add_child(cursor)
+	translation = Label.new()
+	translation.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	translation.add_theme_color_override("font_color", Color("eee8d7"))
+	translation.add_theme_color_override("font_shadow_color", Color.BLACK)
+	translation.add_theme_constant_override("shadow_offset_x", 2)
+	translation.add_theme_constant_override("shadow_offset_y", 2)
+	translation.modulate.a = 0.0
+	art.add_child(translation)
 	notice = AcceptDialog.new()
 	add_child(notice)
 	var actions := ["Cargar partida", "Nueva partida", "Multijugador", "Configuraciones"]
-	var translations := ["Load Game", "New Game", "Multiplayer", "Settings"]
 	for i in range(4):
 		var button := Button.new()
 		button.flat = true
@@ -39,7 +49,7 @@ func _ready() -> void:
 		button.mouse_entered.connect(_select.bind(i))
 		button.focus_entered.connect(_select.bind(i))
 		menu_buttons.append(button)
-		button.tooltip_text = translations[i]
+		button.mouse_exited.connect(_hide_translation)
 		button.name = actions[i].replace(" ", "")
 		button.set_meta("row", i)
 		button.pressed.connect(_choose.bind(i))
@@ -59,10 +69,24 @@ func _layout_buttons() -> void:
 			child.size = Vector2(365, 25) * factor
 	cursor.position = origin + Vector2(49, 419 + selected * 25) * factor
 	cursor.scale = Vector2.ONE * factor
+	translation.position = origin + Vector2(68, 523) * factor
+	translation.add_theme_font_size_override("font_size", maxi(14, roundi(18 * factor)))
 
 func _select(index: int) -> void:
 	selected = index
+	translation.text = TRANSLATIONS[index]
+	if translation_fade:
+		translation_fade.kill()
+	translation.modulate.a = 0.0
+	translation_fade = create_tween()
+	translation_fade.tween_property(translation, "modulate:a", 1.0, 0.15)
 	_layout_buttons()
+
+func _hide_translation() -> void:
+	if translation_fade:
+		translation_fade.kill()
+	translation_fade = create_tween()
+	translation_fade.tween_property(translation, "modulate:a", 0.0, 0.12)
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() != null and not get_viewport().gui_get_focus_owner() in menu_buttons:
@@ -85,7 +109,7 @@ func _choose(index: int) -> void:
 			notice.dialog_text = "Todavía no hay una partida guardada. Elige Nueva partida."
 			notice.popup_centered()
 		1:
-			get_tree().change_scene_to_file("res://levels/main.tscn")
+			get_tree().change_scene_to_file("res://levels/intro_comic.tscn")
 		2:
 			notice.dialog_text = "Multijugador todavía no está disponible."
 			notice.popup_centered()

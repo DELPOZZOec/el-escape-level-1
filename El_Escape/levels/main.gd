@@ -162,10 +162,10 @@ func _on_finish_body_entered(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not $UI/CompletionScreen.visible:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ENTER:
+	var key_pressed: bool = event is InputEventKey and event.pressed and not event.echo
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if key_pressed or clicked:
 		get_tree().change_scene_to_file("res://levels/gloves_story.tscn")
-	elif event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
 
 
 # EN: Pull the camera back and show the ledge to the left of the player.
