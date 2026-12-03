@@ -17,10 +17,11 @@ var checkpoint_position := Vector2(430, 765)
 var checkpoint_height := 500.0
 var checkpoint_index := 0
 var chase_active := false
-var chase_speed := 80.0
+const INITIAL_CAMERA_SPEED := 60.0
+var chase_speed := INITIAL_CAMERA_SPEED
 var camera_y := 500.0
-const CAMERA_ACCELERATION := 7.0
-const MAX_CAMERA_SPEED := 245.0
+const CAMERA_ACCELERATION := 3.5
+const MAX_CAMERA_SPEED := 160.0
 
 func _ready() -> void:
 	var music: AudioStreamWAV = $LevelMusic.stream.duplicate()
@@ -116,7 +117,7 @@ func _reset_player() -> void:
 	$Player.velocity = Vector2.ZERO
 	$Player.reset_star_boost()
 	chase_active = false
-	chase_speed = 80.0
+	chase_speed = INITIAL_CAMERA_SPEED
 	camera_y = checkpoint_height
 	_update_camera()
 	$Player/Camera2D.reset_smoothing()
