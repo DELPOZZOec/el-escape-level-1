@@ -30,7 +30,9 @@ const SPORES := [
 ]
 const Finale := preload("res://levels/skate_finale.gd")
 const INK := Color("#251a31")
-const STONE_COLORS := [Color("#66616b"), Color("#696075"), Color("#77645f"), Color("#5e626e"), Color("#68657d")]
+const LEVEL_ONE_TERRAIN := preload("res://assets/zeta/actions/sheet.png")
+const LONG_LEDGE := Rect2(44, 520, 880, 302)
+const SHORT_LEDGE := Rect2(983, 576, 249, 219)
 const MUSHROOM := preload("res://assets/terrain/launch_mushroom.png")
 const MUSHROOM_REGION := Rect2(235, 65, 1065, 910)
 const SWAMP := preload("res://assets/terrain/swamps.png")
@@ -247,8 +249,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	# EN: Use the original swamp and mushroom art around the broken stone road.
-	# ES: Usa el arte original del pantano y los hongos alrededor del camino de piedra.
+	# EN: Use the original swamp and mushroom art with the original Level 1 rock ledges.
+	# ES: Usa el arte original del pantano y los hongos con las cornisas de roca originales del nivel 1.
 	for pit in SWAMP_PITS:
 		draw_texture_rect_region(SWAMP, Rect2(pit.x - 32.0, SWAMP_TOP - 14.0, pit.y - pit.x + 64.0, 138.0),
 			SWAMP_REGION, Color.WHITE, false, true)
@@ -257,9 +259,9 @@ func _draw() -> void:
 	for index in range(TRAIL.size()):
 		var ridge := PackedVector2Array(TRAIL[index])
 		for support in range(2, ridge.size() - 1, 3):
-			var root := ridge[support] + Vector2(12.0, 33.0)
+			var root := ridge[support] + Vector2(12.0, 78.0)
 			draw_mushroom(root, grain.randf_range(140.0, 235.0), Color("#a08da9"))
-		draw_stone_road(ridge, STONE_COLORS[index], grain)
+		draw_terrain_ridge(ridge, LONG_LEDGE, 586.0)
 		if index in [0, 2, 3]:
 			var tip := ridge[-1]
 			for arrow in range(3):
@@ -267,7 +269,7 @@ func _draw() -> void:
 				draw_polyline(PackedVector2Array([
 					marker + Vector2(-7, -6), marker, marker + Vector2(-7, 6)
 				]), Color("#ffc284"), 3.0, true)
-	draw_stone_road(PackedVector2Array([UPPER_LEFT, UPPER_RIGHT]), Color("#577e79"), grain)
+	draw_terrain_ridge(PackedVector2Array([UPPER_LEFT, UPPER_RIGHT]), SHORT_LEDGE, 605.0)
 	for cap in BOUNCE_CAPS:
 		var center: Vector2 = cap.center
 		var glow: Color = cap.glow
@@ -286,31 +288,26 @@ func _draw() -> void:
 			draw_polyline(crystal + PackedVector2Array([crystal[0]]), INK, 2.4, true)
 
 
-# EN: Stone facets share the road's rideable top but have staggered cracks and undersides.
-# ES: Las facetas comparten la superficie transitable, con grietas y bases irregulares.
-func draw_stone_road(ridge: PackedVector2Array, stone: Color, grain: RandomNumberGenerator) -> void:
-	for segment in range(ridge.size() - 1):
-		var start := ridge[segment]
-		var end := ridge[segment + 1]
-		var count := ceili((end.x - start.x) / 55.0)
-		var left := start
-		var heel := left + Vector2(0, 27)
-		for index in range(1, count + 1):
-			var ratio := (index + grain.randf_range(-0.22, 0.22)) / count if index < count else 1.0
-			var right := start.lerp(end, ratio)
-			var toe := right + Vector2(grain.randf_range(-8, 6), grain.randf_range(19, 43))
-			var point := left.lerp(right, 0.55) + Vector2(grain.randf_range(-6, 6), grain.randf_range(34, 58))
-			var face := stone.lightened(grain.randf_range(0.0, 0.19))
-			var rock := PackedVector2Array([left, right, toe, point, heel])
-			draw_colored_polygon(rock, face.darkened(0.23))
-			draw_colored_polygon(PackedVector2Array([left, right, right.lerp(point, 0.45), heel]), face)
-			draw_polyline(rock + PackedVector2Array([left]), INK, 2.6, true)
-			draw_line(left + Vector2(3, 1), right + Vector2(-3, 1), face.lightened(0.27), 2.0, true)
-			if grain.randf() < 0.34:
-				var moss := left.lerp(right, 0.3)
-				draw_line(moss, left.lerp(right, 0.75), Color("#829275"), 2.5, true)
-			left = right
-			heel = toe
+# EN: Bend the Level 1 ledge texture along the existing rideable ridge.
+# ES: Adapta la textura de las cornisas del nivel 1 al perfil transitable existente.
+func draw_terrain_ridge(ridge: PackedVector2Array, region: Rect2, surface_y: float) -> void:
+	var texture_size := LEVEL_ONE_TERRAIN.get_size()
+	var start_x := ridge[0].x
+	var width := ridge[-1].x - start_x
+	var top := (region.position.y - surface_y) * 0.58
+	var bottom := (region.end.y - surface_y) * 0.58
+	var top_v := region.position.y / texture_size.y
+	var bottom_v := region.end.y / texture_size.y
+	for index in range(ridge.size() - 1):
+		var left := ridge[index]
+		var right := ridge[index + 1]
+		var left_u := lerpf(region.position.x, region.end.x, (left.x - start_x) / width) / texture_size.x
+		var right_u := lerpf(region.position.x, region.end.x, (right.x - start_x) / width) / texture_size.x
+		var corners := PackedVector2Array([left + Vector2(0, top), right + Vector2(0, top),
+			right + Vector2(0, bottom), left + Vector2(0, bottom)])
+		var uvs := PackedVector2Array([Vector2(left_u, top_v), Vector2(right_u, top_v),
+			Vector2(right_u, bottom_v), Vector2(left_u, bottom_v)])
+		draw_polygon(corners, PackedColorArray([Color.WHITE]), uvs, LEVEL_ONE_TERRAIN)
 
 
 # EN: Align the reused mushroom cap to its contact point.
